@@ -1,0 +1,309 @@
+{
+  "timezone": "America/New_York",
+  "hours": {
+    "0": null,
+    "1": [
+      "07:00",
+      "19:00"
+    ],
+    "2": [
+      "07:00",
+      "19:00"
+    ],
+    "3": [
+      "07:00",
+      "19:00"
+    ],
+    "4": [
+      "07:00",
+      "19:00"
+    ],
+    "5": [
+      "07:00",
+      "19:00"
+    ],
+    "6": [
+      "07:00",
+      "19:00"
+    ]
+  },
+  "slotStepMinutes": 30,
+  "bufferMinutes": 30,
+  "minLeadHours": 12,
+  "maxDaysAhead": 60,
+  "owner": {
+    "phone": "+13059278595",
+    "displayPhone": "(305) 927-8595"
+  },
+  "payment": {
+    "jimUrl": "https://pay.jim.com/jmdetails"
+  },
+  "items": [
+    {
+      "id": "essential-small",
+      "type": "main",
+      "group": "essential",
+      "size": "small",
+      "price": 120,
+      "minutes": 180,
+      "name": {
+        "en": "The Essential Detail",
+        "es": "El Detailing Esencial"
+      },
+      "option": {
+        "en": "Sedan / Coupe / Small SUV",
+        "es": "Sedán / Coupé / SUV Pequeño"
+      }
+    },
+    {
+      "id": "essential-large",
+      "type": "main",
+      "group": "essential",
+      "size": "large",
+      "price": 170,
+      "minutes": 180,
+      "name": {
+        "en": "The Essential Detail",
+        "es": "El Detailing Esencial"
+      },
+      "option": {
+        "en": "Large SUV / Truck",
+        "es": "SUV Grande / Camioneta"
+      }
+    },
+    {
+      "id": "signature-small",
+      "type": "main",
+      "group": "signature",
+      "size": "small",
+      "price": 165,
+      "minutes": 210,
+      "name": {
+        "en": "The Signature Detail",
+        "es": "El Detailing Signature"
+      },
+      "option": {
+        "en": "Sedan / Coupe / Small SUV",
+        "es": "Sedán / Coupé / SUV Pequeño"
+      }
+    },
+    {
+      "id": "signature-large",
+      "type": "main",
+      "group": "signature",
+      "size": "large",
+      "price": 205,
+      "minutes": 240,
+      "name": {
+        "en": "The Signature Detail",
+        "es": "El Detailing Signature"
+      },
+      "option": {
+        "en": "Large SUV / Truck",
+        "es": "SUV Grande / Camioneta"
+      }
+    },
+    {
+      "id": "gloss1-small",
+      "type": "main",
+      "group": "gloss",
+      "size": "small",
+      "price": 350,
+      "minutes": 300,
+      "name": {
+        "en": "The Gloss Recovery Package",
+        "es": "Paquete de Recuperación de Brillo"
+      },
+      "option": {
+        "en": "Sedan / Coupe / Small SUV · 1-Step",
+        "es": "Sedán / Coupé / SUV Pequeño · 1 Paso"
+      },
+      "step": 1
+    },
+    {
+      "id": "gloss2-small",
+      "type": "main",
+      "group": "gloss",
+      "size": "small",
+      "price": 450,
+      "minutes": 360,
+      "name": {
+        "en": "The Gloss Recovery Package",
+        "es": "Paquete de Recuperación de Brillo"
+      },
+      "option": {
+        "en": "Sedan / Coupe / Small SUV · 2-Step",
+        "es": "Sedán / Coupé / SUV Pequeño · 2 Pasos"
+      },
+      "step": 2
+    },
+    {
+      "id": "gloss1-large",
+      "type": "main",
+      "group": "gloss",
+      "size": "large",
+      "price": 450,
+      "minutes": 420,
+      "name": {
+        "en": "The Gloss Recovery Package",
+        "es": "Paquete de Recuperación de Brillo"
+      },
+      "option": {
+        "en": "Large SUV / Truck · 1-Step",
+        "es": "SUV Grande / Camioneta · 1 Paso"
+      },
+      "step": 1
+    },
+    {
+      "id": "gloss2-large",
+      "type": "main",
+      "group": "gloss",
+      "size": "large",
+      "price": 650,
+      "minutes": 480,
+      "name": {
+        "en": "The Gloss Recovery Package",
+        "es": "Paquete de Recuperación de Brillo"
+      },
+      "option": {
+        "en": "Large SUV / Truck · 2-Step",
+        "es": "SUV Grande / Camioneta · 2 Pasos"
+      },
+      "step": 2
+    },
+    {
+      "id": "diamond1-small",
+      "type": "main",
+      "group": "diamond",
+      "size": "small",
+      "price": 500,
+      "minutes": 420,
+      "name": {
+        "en": "The Diamond Shield Package",
+        "es": "Paquete Diamond Shield"
+      },
+      "option": {
+        "en": "Sedan / Coupe / Small SUV · 1-Step",
+        "es": "Sedán / Coupé / SUV Pequeño · 1 Paso"
+      },
+      "step": 1
+    },
+    {
+      "id": "diamond2-small",
+      "type": "main",
+      "group": "diamond",
+      "size": "small",
+      "price": 650,
+      "minutes": 480,
+      "name": {
+        "en": "The Diamond Shield Package",
+        "es": "Paquete Diamond Shield"
+      },
+      "option": {
+        "en": "Sedan / Coupe / Small SUV · 2-Step",
+        "es": "Sedán / Coupé / SUV Pequeño · 2 Pasos"
+      },
+      "step": 2
+    },
+    {
+      "id": "diamond1-large",
+      "type": "main",
+      "group": "diamond",
+      "size": "large",
+      "price": 800,
+      "minutes": 540,
+      "name": {
+        "en": "The Diamond Shield Package",
+        "es": "Paquete Diamond Shield"
+      },
+      "option": {
+        "en": "Large SUV / Truck · 1-Step",
+        "es": "SUV Grande / Camioneta · 1 Paso"
+      },
+      "step": 1
+    },
+    {
+      "id": "diamond2-large",
+      "type": "main",
+      "group": "diamond",
+      "size": "large",
+      "price": 1000,
+      "minutes": 600,
+      "name": {
+        "en": "The Diamond Shield Package",
+        "es": "Paquete Diamond Shield"
+      },
+      "option": {
+        "en": "Large SUV / Truck · 2-Step",
+        "es": "SUV Grande / Camioneta · 2 Pasos"
+      },
+      "step": 2
+    },
+    {
+      "id": "addon-engine",
+      "type": "addon",
+      "group": "addon",
+      "price": 80,
+      "minutes": 30,
+      "name": {
+        "en": "Engine Bay Detail",
+        "es": "Detalle del Motor"
+      }
+    },
+    {
+      "id": "addon-clay",
+      "type": "addon",
+      "group": "addon",
+      "price": 50,
+      "minutes": 45,
+      "name": {
+        "en": "Clay Bar Decontamination",
+        "es": "Descontaminación con Arcilla"
+      }
+    },
+    {
+      "id": "addon-wax",
+      "type": "addon",
+      "group": "addon",
+      "price": 20,
+      "minutes": 15,
+      "name": {
+        "en": "Spray Wax",
+        "es": "Cera en Spray"
+      }
+    },
+    {
+      "id": "addon-ceramic",
+      "type": "addon",
+      "group": "addon",
+      "price": 80,
+      "minutes": 30,
+      "name": {
+        "en": "Spray Ceramic Sealant",
+        "es": "Sellador Cerámico en Spray"
+      }
+    },
+    {
+      "id": "addon-seat",
+      "type": "addon",
+      "group": "addon",
+      "price": 75,
+      "minutes": 45,
+      "name": {
+        "en": "Seat & Carpet Shampoo",
+        "es": "Shampoo de Asientos y Alfombras"
+      }
+    },
+    {
+      "id": "addon-uv",
+      "type": "addon",
+      "group": "addon",
+      "price": 45,
+      "minutes": 15,
+      "name": {
+        "en": "UV Interior Dressing",
+        "es": "Protección UV para Interior"
+      }
+    }
+  ]
+}
