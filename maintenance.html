@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RLZ8V96ZS8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RLZ8V96ZS8');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maintenance Plans — JM Details | Mobile Auto Detailing Miami</title>
+  <meta name="description" content="Recurring mobile detailing in Miami-Dade &amp; Broward. Weekly, bi-weekly or monthly maintenance plans. Same service as your first detail, with a protective wax every visit.">
+  <link rel="canonical" href="https://jmdetailsmiami.com/maintenance.html">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+  <link rel="shortcut icon" href="icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/favicon-180.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JM Details">
+  <meta property="og:title" content="Maintenance Plans — JM Details">
+  <meta property="og:description" content="Keep your car looking its best with weekly, bi-weekly or monthly mobile detailing. We come to you in Miami-Dade &amp; Broward.">
+  <meta property="og:url" content="https://jmdetailsmiami.com/maintenance.html">
+  <meta property="og:image" content="https://jmdetailsmiami.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .mp-hero {
+      position: relative; overflow: hidden;
+      padding: 10rem 3rem 5rem;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(30,144,255,0.18), transparent 55%),
+        radial-gradient(ellipse at 90% 100%, rgba(30,144,255,0.10), transparent 50%),
+        var(--black);
+      border-bottom: 1px solid rgba(30,144,255,0.12);
+    }
+    .mp-hero-inner { max-width: 900px; margin: 0 auto; }
+    .mp-hero .section-title { font-size: clamp(2.6rem, 6vw, 4.6rem); margin-bottom: 1.5rem; }
+    .mp-lead { font-size: 1rem; line-height: 1.9; color: var(--gray); max-width: 680px; }
+    .mp-lead strong { color: var(--white); font-weight: 500; }
+
+    .mp-section { background: var(--dark2); }
+    .mp-wrap { max-width: 1100px; margin: 0 auto; }
+
+    .mp-benefits {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5px; margin-top: 2.5rem;
+    }
+    .mp-benefit {
+      background: var(--dark3); padding: 2.2rem;
+      border: 1px solid rgba(30,144,255,0.12);
+      position: relative;
+    }
+    .mp-benefit::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+      background: var(--blue); opacity: 0.6;
+    }
+    .mp-benefit h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; margin-bottom: 0.8rem; }
+    .mp-benefit p { font-size: 0.85rem; line-height: 1.8; color: var(--gray); }
+
+    .mp-plans-section { background: var(--black); }
+    .mp-vehicle-group { margin-top: 3.5rem; }
+    .mp-vehicle-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 400; }
+    .mp-vehicle-sub { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gray); margin: 0.4rem 0 1.5rem; }
+    .mp-plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; }
+    .mp-plan {
+      background: var(--dark3); padding: 2.2rem 2rem 2rem;
+      border: 1px solid rgba(30,144,255,0.15);
+      position: relative; text-align: left;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .mp-plan:hover { background: #1c222b; border-color: rgba(30,144,255,0.4); }
+    .mp-plan.best { border-color: rgba(30,144,255,0.5); }
+    .mp-badge {
+      position: absolute; top: 0; right: 0;
+      background: var(--blue); color: var(--black);
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+    }
+    .mp-freq { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.4rem; }
+    .mp-freq-desc { font-size: 0.8rem; color: var(--gray); margin-bottom: 1.4rem; }
+    .mp-price { font-family: var(--font-display); font-size: 3rem; font-weight: 300; color: var(--white); line-height: 1; }
+    .mp-per { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-top: 0.5rem; }
+
+    .mp-note {
+      margin-top: 3rem; padding: 1.8rem 2rem;
+      border-left: 2px solid var(--blue);
+      background: rgba(30,144,255,0.05);
+      font-size: 0.88rem; line-height: 1.9; color: var(--white);
+    }
+    .mp-actions { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .mp-actions a { display: inline-flex !important; align-items: center; justify-content: center; min-height: 50px; padding: 0 2rem !important; margin: 0; box-sizing: border-box; }
+
+    @media (max-width: 900px) {
+      .mp-hero { padding: 7.5rem 1.5rem 3rem; }
+      .mp-plan-grid { grid-template-columns: 1fr; }
+      .mp-plan { padding: 1.8rem; }
+      .mp-note { padding: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html#services" data-en="Packages" data-es="Paquetes">Packages</a></li>
+        <li><a href="index.html#correction" data-en="Advanced Packages" data-es="Paquetes Avanzados">Advanced Packages</a></li>
+        <li><a href="index.html#addons" data-en="Add-Ons" data-es="Servicios Extra">Add-Ons</a></li>
+        <li><a href="maintenance.html" onclick="closeMenu()" data-en="Maintenance" data-es="Mantenimiento">Maintenance</a></li>
+        <li><a href="index.html#gallery" data-en="Gallery" data-es="Galería">Gallery</a></li>
+        <li><a href="index.html#reviews" data-en="Reviews" data-es="Reseñas">Reviews</a></li>
+        <li><a href="index.html#booking" data-en="Booking" data-es="Reservar">Booking</a></li>
+        <li><a href="https://calendly.com/jmdetails/bookadetail" target="_blank" class="mobile-cta" data-en="Book Now" data-es="Reservar Ahora">Book Now</a></li>
+      </ul>
+    </div>
+    <a href="index.html" class="nav-logo">
+      <img src="img003.png" alt="JM Details" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#services" data-en="Packages" data-es="Paquetes">Packages</a></li>
+      <li><a href="index.html#correction" data-en="Advanced Packages" data-es="Paquetes Avanzados">Advanced Packages</a></li>
+      <li><a href="index.html#addons" data-en="Add-Ons" data-es="Servicios Extra">Add-Ons</a></li>
+      <li><a href="maintenance.html" data-en="Maintenance" data-es="Mantenimiento">Maintenance</a></li>
+      <li><a href="index.html#gallery" data-en="Gallery" data-es="Galería">Gallery</a></li>
+      <li><a href="index.html#reviews" data-en="Reviews" data-es="Reseñas">Reviews</a></li>
+      <li><a href="index.html#booking" data-en="Booking" data-es="Reservar">Booking</a></li>
+      <li><a href="https://calendly.com/jmdetails/bookadetail" target="_blank" class="nav-cta" data-en="Book Now" data-es="Reservar Ahora">Book Now</a></li>
+    </ul>
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()">
+      <span class="lang-opt" id="langEN">EN</span>
+      <span class="lang-sep">|</span>
+      <span class="lang-opt" id="langES">ES</span>
+    </button>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="mp-hero">
+    <div class="mp-hero-inner">
+      <p class="section-eyebrow" data-en="Maintenance Plans" data-es="Planes de Mantenimiento">Maintenance Plans</p>
+      <h1 class="section-title" data-en="Stay Spotless, Week After Week" data-es="Siempre Impecable, Semana Tras Semana">Stay Spotless, Week After Week</h1>
+      <p class="mp-lead"
+         data-en="A detail is only as good as the days that follow it. Our maintenance plans keep your vehicle looking its best on a schedule that fits your routine, so the results of your first detail never fade. We come to you, as often as you choose."
+         data-es="Un detailing solo es tan bueno como los días que le siguen. Nuestros planes de mantenimiento mantienen tu vehículo en su mejor estado con un calendario que se adapta a tu rutina, para que los resultados de tu primer detailing nunca se desvanezcan. Vamos a ti, con la frecuencia que elijas.">
+        A detail is only as good as the days that follow it. Our maintenance plans keep your vehicle looking its best on a schedule that fits your routine, so the results of your first detail never fade. We come to you, as often as you choose.
+      </p>
+    </div>
+  </header>
+
+  <!-- WHAT'S INCLUDED -->
+  <section class="mp-section">
+    <div class="mp-wrap">
+      <p class="section-eyebrow" data-en="How It Works" data-es="Cómo Funciona">How It Works</p>
+      <h2 class="section-title" data-en="The Same Quality, Every Visit" data-es="La Misma Calidad, en Cada Visita">The Same Quality, Every Visit</h2>
+      <div class="mp-benefits">
+        <div class="mp-benefit">
+          <h3 data-en="The Service You Already Know" data-es="El Servicio Que Ya Conoces">The Service You Already Know</h3>
+          <p data-en="Every maintenance visit is the same service you received when you first booked with us. Same service, same standard of care, delivered consistently each time."
+             data-es="Cada visita de mantenimiento es el mismo servicio que recibiste cuando nos reservaste por primera vez. El mismo servicio y el mismo nivel de cuidado, de forma consistente cada vez.">Every maintenance visit is the same service you received when you first booked with us. Same service, same standard of care, delivered consistently each time.</p>
+        </div>
+        <div class="mp-benefit">
+          <h3 data-en="Wax Protection, Every Time" data-es="Protección con Cera, Cada Vez">Wax Protection, Every Time</h3>
+          <p data-en="We apply a wax for protection every time we come out. It protects your paint and keeps that fresh-detail shine going between visits."
+             data-es="Aplicamos una cera protectora cada vez que te visitamos. Protege tu pintura y mantiene el brillo de un detailing reciente entre visitas.">We apply a wax for protection every time we come out. It protects your paint and keeps that fresh-detail shine going between visits.</p>
+        </div>
+        <div class="mp-benefit">
+          <h3 data-en="We Come to You" data-es="Vamos a Ti">We Come to You</h3>
+          <p data-en="No driving, no waiting. Our mobile service comes to you anywhere in Miami-Dade and Broward County."
+             data-es="Sin manejar, sin esperar. Nuestro servicio móvil va a ti en cualquier lugar de Miami-Dade y el condado de Broward.">No driving, no waiting. Our mobile service comes to you anywhere in Miami-Dade and Broward County.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="mp-plans-section">
+    <div class="mp-wrap">
+      <p class="section-eyebrow" data-en="Pricing" data-es="Precios">Pricing</p>
+      <h2 class="section-title" data-en="Choose Your Schedule" data-es="Elige Tu Frecuencia">Choose Your Schedule</h2>
+
+      <div class="mp-vehicle-group">
+        <h3 class="mp-vehicle-title" data-en="Small Vehicles" data-es="Vehículos Pequeños">Small Vehicles</h3>
+        <p class="mp-vehicle-sub" data-en="Coupe · Sedan · Small SUV" data-es="Coupé · Sedán · SUV Pequeño">Coupe · Sedan · Small SUV</p>
+        <div class="mp-plan-grid">
+          <div class="mp-plan best">
+            <div class="mp-badge" data-en="Lowest Per Visit" data-es="Menor Precio por Visita">Lowest Per Visit</div>
+            <div class="mp-freq" data-en="Weekly" data-es="Semanal">Weekly</div>
+            <div class="mp-freq-desc" data-en="Every week" data-es="Cada semana">Every week</div>
+            <div class="mp-price">$65</div>
+            <div class="mp-per" data-en="per visit" data-es="por visita">per visit</div>
+          </div>
+          <div class="mp-plan">
+            <div class="mp-freq" data-en="Bi-Weekly" data-es="Quincenal">Bi-Weekly</div>
+            <div class="mp-freq-desc" data-en="Every two weeks" data-es="Cada dos semanas">Every two weeks</div>
+            <div class="mp-price">$85</div>
+            <div class="mp-per" data-en="per visit" data-es="por visita">per visit</div>
+          </div>
+          <div class="mp-plan">
+            <div class="mp-freq" data-en="Monthly" data-es="Mensual">Monthly</div>
+            <div class="mp-freq-desc" data-en="Once a month" data-es="Una vez al mes">Once a month</div>
+            <div class="mp-price">$100</div>
+            <div class="mp-per" data-en="per visit" data-es="por visita">per visit</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mp-vehicle-group">
+        <h3 class="mp-vehicle-title" data-en="Large Vehicles" data-es="Vehículos Grandes">Large Vehicles</h3>
+        <p class="mp-vehicle-sub" data-en="SUV · Truck" data-es="SUV · Camioneta">SUV · Truck</p>
+        <div class="mp-plan-grid">
+          <div class="mp-plan best">
+            <div class="mp-badge" data-en="Lowest Per Visit" data-es="Menor Precio por Visita">Lowest Per Visit</div>
+            <div class="mp-freq" data-en="Weekly" data-es="Semanal">Weekly</div>
+            <div class="mp-freq-desc" data-en="Every week" data-es="Cada semana">Every week</div>
+            <div class="mp-price">$75</div>
+            <div class="mp-per" data-en="per visit" data-es="por visita">per visit</div>
+          </div>
+          <div class="mp-plan">
+            <div class="mp-freq" data-en="Bi-Weekly" data-es="Quincenal">Bi-Weekly</div>
+            <div class="mp-freq-desc" data-en="Every two weeks" data-es="Cada dos semanas">Every two weeks</div>
+            <div class="mp-price">$95</div>
+            <div class="mp-per" data-en="per visit" data-es="por visita">per visit</div>
+          </div>
+          <div class="mp-plan">
+            <div class="mp-freq" data-en="Monthly" data-es="Mensual">Monthly</div>
+            <div class="mp-freq-desc" data-en="Once a month" data-es="Una vez al mes">Once a month</div>
+            <div class="mp-price">$120</div>
+            <div class="mp-per" data-en="per visit" data-es="por visita">per visit</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mp-note"
+           data-en="Every visit includes the same service as your first booking, plus a protective wax. The more often we visit, the lower the price per visit."
+           data-es="Cada visita incluye el mismo servicio de tu primera reserva, más una cera protectora. Mientras más seguido te visitamos, menor es el precio por visita.">
+        Every visit includes the same service as your first booking, plus a protective wax. The more often we visit, the lower the price per visit.
+      </div>
+
+      <div class="mp-actions">
+        <a href="https://calendly.com/jmdetails/bookadetail" target="_blank" class="book-this-btn" style="display:inline-block;width:auto;padding:.85rem 2rem;" data-en="Book Your Detail" data-es="Reserva Tu Detailing">Book Your Detail</a>
+        <a href="index.html#services" class="btn-secondary" data-en="View Packages" data-es="Ver Paquetes">View Packages</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <h2 data-en="Ready for a <em>Flawless</em> Finish?" data-es="¿Listo para un <em>Acabado</em> Perfecto?">Ready for a <em>Flawless</em> Finish?</h2>
+    <p data-en="Mobile detailing · We come to you · Miami-Dade & Broward" data-es="Detailing móvil · Vamos a ti · Miami-Dade y Broward">Mobile detailing · We come to you · Miami-Dade & Broward</p>
+    <a href="https://calendly.com/jmdetails/bookadetail" target="_blank" class="btn-dark" data-en="Book Your Detail Now" data-es="Reserva Tu Detailing Ahora">Book Your Detail Now</a>
+  </div>
+
+  <footer>
+    <div class="footer-logo"><img src="img032.png" alt="JM Details" /></div>
+    <div class="footer-copy" data-en="© 2025 JM Details. All rights reserved." data-es="© 2025 JM Details. Todos los derechos reservados.">© 2025 JM Details. All rights reserved.</div>
+    <div class="footer-area" data-en="Miami-Dade · Broward · @jm.detailss" data-es="Miami-Dade · Broward · @jm.detailss">Miami-Dade · Broward · @jm.detailss</div>
+  </footer>
+
+  <script>
+    let currentLang = 'en';
+    try { currentLang = localStorage.getItem('jmLang') || 'en'; } catch (e) {}
+
+    function applyLang(lang) {
+      currentLang = lang;
+      try { localStorage.setItem('jmLang', lang); } catch (e) {}
+      document.documentElement.lang = lang;
+      document.getElementById('langEN').classList.toggle('active', lang === 'en');
+      document.getElementById('langES').classList.toggle('active', lang === 'es');
+      document.querySelectorAll('[data-en]').forEach(el => {
+        const text = lang === 'es' ? el.dataset.es : el.dataset.en;
+        if (!text) return;
+        if (text.indexOf('<em>') !== -1) el.innerHTML = text; else el.textContent = text;
+      });
+    }
+    function toggleLang() { applyLang(currentLang === 'en' ? 'es' : 'en'); }
+    document.addEventListener('DOMContentLoaded', () => applyLang(currentLang));
+
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const burger = document.getElementById('hamburger');
+      menu.classList.toggle('open');
+      burger.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('mobileMenu');
+      const burger = document.getElementById('hamburger');
+      if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) closeMenu();
+    });
+
+    const nav = document.getElementById('nav');
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 50); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
