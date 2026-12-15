@@ -1435,7 +1435,7 @@ body.bk-lock { overflow:hidden; }
 .pk-prices div{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:.65rem 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.82rem;color:var(--gray)}
 .pk-prices div:nth-child(odd){padding-right:1rem}
 .pk-prices div:nth-child(even){padding-left:1rem;border-left:1px solid rgba(255,255,255,.1)}
-.pk-prices b{color:#fff;font-size:1rem;white-space:nowrap}
+.pk-prices b{color:#fff;font-family:var(--font-display);font-weight:700;font-size:1.5rem;letter-spacing:.02em;line-height:1;white-space:nowrap}
 .pk-btn{display:block;text-align:center;margin-top:1.3rem;padding:.95rem 1.4rem;background:var(--blue);color:#fff;font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:3px;cursor:pointer}
 .pk-btn:hover{background:var(--blue-light)}
 .pk-btn.ghost{display:inline-block;background:transparent;border:1px solid var(--blue);color:var(--blue-light);margin-top:.9rem}
