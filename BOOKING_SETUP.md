@@ -13,6 +13,8 @@ The booking form is live in the code, but it needs four things connected before 
 2. US texting requires registration (A2P 10DLC for a local number, or toll-free verification). This takes days to a couple of weeks and has small monthly and per-text fees. Until it is approved, texts may be blocked. Bookings and calendar events still work.
 3. Copy the Account SID and Auth Token from the Twilio console.
 
+> Texts are off for now. When Twilio is approved, set `"smsEnabled": true` in `catalog.json` (this also shows the text-consent checkbox on the form).
+
 ## 3. Vercel environment variables
 In Vercel → your project → Settings → Environment Variables, add these, then redeploy:
 

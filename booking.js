@@ -208,7 +208,7 @@
     var f = $('#bkForm'); if (!f) return false;
     var v = function (n) { return (f.elements[n].value || '').trim(); };
     return v('name').length >= 2 && v('phone').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '').length === 10 &&
-      /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')) && v('address').length >= 6 && f.elements.consent.checked;
+      /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')) && v('address').length >= 6 && (!cat.smsEnabled || f.elements.consent.checked);
   }
   function renderSummary() {
     var box = $('#bkSummary'); if (!box) return;
@@ -326,7 +326,7 @@
       items: state.cart, date: state.date, time: state.time, lang: lang(),
       name: f.elements.name.value, phone: f.elements.phone.value, email: f.elements.email.value,
       address: f.elements.address.value, vehicle: f.elements.vehicle.value, notes: f.elements.notes.value,
-      consent: f.elements.consent.checked, website: f.elements.website.value, t: Date.now() - formStart
+      consent: cat.smsEnabled ? f.elements.consent.checked : false, website: f.elements.website.value, t: Date.now() - formStart
     };
     body.t = Date.now() - (formStart + 0); // elapsed ms; server rejects < 4s
     fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -411,6 +411,7 @@
       state.month = todayNY().slice(0, 7);
       load();
       var f = $('#bkForm');
+      if (!cat.smsEnabled) { var cl = $('.bk-consent', f); if (cl) cl.hidden = true; }
       f.addEventListener('input', renderSummary);
       f.elements.phone.addEventListener('input', function (e) {
         var d = e.target.value.replace(/\D/g, '').replace(/^1(?=\d{10})/, '').slice(0, 10), o = d;

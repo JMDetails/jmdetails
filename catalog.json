@@ -305,5 +305,6 @@
         "es": "Protección UV para Interior"
       }
     }
-  ]
+  ],
+  "smsEnabled": false
 }

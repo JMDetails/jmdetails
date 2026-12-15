@@ -34,7 +34,7 @@ module.exports = async (req, res) => {
   if (digits.length !== 10) return bad('phone');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return bad('email');
   if (address.length < 6) return bad('address');
-  if (b.consent !== true) return bad('consent');
+  if (L.catalog.smsEnabled && b.consent !== true) return bad('consent');
   if (!L.isDate(b.date) || !L.isTime(b.time)) return bad('time');
 
   const cart = L.priceCart(b.items);
@@ -85,10 +85,12 @@ module.exports = async (req, res) => {
     : `JM Details: Hi ${first}, your appointment is confirmed for ${when('en')} at ${address}. Total: $${cart.total}. ` +
       (cart.maintenance ? `Your maintenance plan is paid through JIM${jim ? ': ' + jim : " (we'll send you the link)"}. ` : 'You pay after the service. ') +
       `Questions? ${L.catalog.owner.displayPhone}. Reply STOP to opt out.`;
-  await Promise.all([
-    L.sendSms(ownerPhone, ownerMsg).then(() => { sms.owner = true; }).catch(() => {}),
-    L.sendSms(phone, clientMsg).then(() => { sms.client = true; }).catch(() => {})
-  ]);
+  if (L.catalog.smsEnabled) {
+    await Promise.all([
+      L.sendSms(ownerPhone, ownerMsg).then(() => { sms.owner = true; }).catch(() => {}),
+      b.consent === true ? L.sendSms(phone, clientMsg).then(() => { sms.client = true; }).catch(() => {}) : null
+    ]);
+  }
 
   return res.status(200).json({
     ok: true,
