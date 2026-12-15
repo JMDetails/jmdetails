@@ -1484,3 +1484,18 @@ body.bk-lock { overflow:hidden; }
 .pk-det summary{display:inline-block;font-size:.8rem;padding:.25rem .65rem;border:1px solid rgba(86,174,255,.45);border-radius:3px}
 .pk-btn{margin-top:.5rem;padding:.65rem .8rem;font-size:.75rem}
 }
+
+/* ===== Fewer flat black areas (desktop) ===== */
+.about-strip{background:#0f1319}
+.gallery-section,.reviews-section{background:linear-gradient(180deg,#0e1319,#0b1015)}
+.finder-section{background:linear-gradient(rgba(9,12,17,.84),rgba(9,12,17,.9)),url('img015.jpg') center/cover}
+.finder-box{background:rgba(24,28,34,.94)}
+@media(min-width:901px){
+.finder-wrap{max-width:900px}
+.finder-box{padding:2.6rem 2.8rem;min-height:14rem}
+.fd-q{font-size:2.3rem}
+.fd-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.fd-opt{padding:1.6rem 1.2rem;font-size:1rem;text-align:center}
+.pk-wrap{max-width:1360px}
+.pk-section{padding-left:2rem;padding-right:2rem}
+}
