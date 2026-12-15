@@ -237,59 +237,49 @@
 
   <div class="section-divider"></div>
   <!-- ADDONS -->
-  <section class="addons-section parallax-section" id="addons">
-    <div class="parallax-bg" style="background-image:url('img009.jpg');"></div>
-    <div class="parallax-overlay"></div>
-    <div class="parallax-content">
-    <div class="reveal">
-      <p class="section-eyebrow fade-up" data-en="Enhancements" data-es="Mejoras">Enhancements</p>
-      <h2 class="section-title fade-up delay-1" data-en="Add-On Services" data-es="Servicios Adicionales">Add-On <em>Services</em></h2>
-    </div>
-    <div class="addons-grid fade-up delay-2 stagger-children">
+  <section class="addons-section" id="addons">
+    <div class="ad-wrap">
+    <p class="section-eyebrow" data-en="Add-ons" data-es="Extras">Add-ons</p>
+    <h2 class="ad-title" data-en="Add to any package" data-es="Agrega a cualquier paquete">Add to any package</h2>
+    <p class="ad-sub" data-en="Tap the ones you want. They are added to your booking and you pay after the service." data-es="Toca los que quieras. Se agregan a tu reservación y pagas después del servicio.">Tap the ones you want. They are added to your booking and you pay after the service.</p>
+    <div class="addons-grid">
       <div class="addon-item" data-addon="addon-engine" onclick="toggleAddon(this, 80)">
-        <div class="addon-check"></div>
-        <div class="addon-name" data-en="Engine Bay Detail" data-es="Detalle del Motor">Engine Bay Detail</div>
-        <div class="addon-desc" data-en="A clean, dressed engine bay" data-es="Un compartimento del motor limpio y acondicionado">A clean, dressed engine bay</div>
-        <div class="addon-price">$80</div>
+        <div class="ad-top"><div><div class="addon-name" data-en="Engine Bay Detail" data-es="Detalle del Motor">Engine Bay Detail</div><div class="addon-time" data-en="Adds about 30 min" data-es="Agrega unos 30 min">Adds about 30 min</div></div><div class="addon-price">$80</div></div>
+        <p class="addon-desc" data-en="A clean, dressed engine bay." data-es="Un compartimento del motor limpio y acondicionado.">A clean, dressed engine bay.</p>
+        <div class="addon-btn"><span class="ab-add" data-en="Add" data-es="Agregar">Add</span><span class="ab-added" data-en="Added" data-es="Agregado">Added</span></div>
       </div>
       <div class="addon-item" data-addon="addon-clay" onclick="toggleAddon(this, 50)">
-        <div class="addon-check"></div>
-        <div class="addon-name" data-en="Clay Bar Decontamination" data-es="Descontaminación con Arcilla">Clay Bar Decontamination</div>
-        <div class="addon-desc" data-en="Smooths paint surface, removes contaminants" data-es="Suaviza la superficie de la pintura y elimina contaminantes">Smooths paint surface, removes contaminants</div>
-        <div class="addon-price">$50</div>
+        <div class="ad-top"><div><div class="addon-name" data-en="Clay Bar Decontamination" data-es="Descontaminación con Arcilla">Clay Bar Decontamination</div><div class="addon-time" data-en="Adds about 45 min" data-es="Agrega unos 45 min">Adds about 45 min</div></div><div class="addon-price">$50</div></div>
+        <p class="addon-desc" data-en="Smooths the paint and removes bonded contaminants." data-es="Suaviza la pintura y elimina contaminantes adheridos.">Smooths the paint and removes bonded contaminants.</p>
+        <div class="addon-btn"><span class="ab-add" data-en="Add" data-es="Agregar">Add</span><span class="ab-added" data-en="Added" data-es="Agregado">Added</span></div>
       </div>
       <div class="addon-item" data-addon="addon-wax" onclick="toggleAddon(this, 20)">
-        <div class="addon-check"></div>
-        <div class="addon-name" data-en="Spray Wax" data-es="Cera en Spray">Spray Wax</div>
-        <div class="addon-desc" data-en="2–3 weeks of shine & protection" data-es="2 a 3 semanas de brillo y protección">2–3 weeks of shine & protection</div>
-        <div class="addon-price">$20</div>
+        <div class="ad-top"><div><div class="addon-name" data-en="Spray Wax" data-es="Cera en Spray">Spray Wax</div><div class="addon-time" data-en="Adds about 15 min" data-es="Agrega unos 15 min">Adds about 15 min</div></div><div class="addon-price">$20</div></div>
+        <p class="addon-desc" data-en="2 to 3 weeks of added shine and protection." data-es="2 a 3 semanas de brillo y protección adicional.">2 to 3 weeks of added shine and protection.</p>
+        <div class="addon-btn"><span class="ab-add" data-en="Add" data-es="Agregar">Add</span><span class="ab-added" data-en="Added" data-es="Agregado">Added</span></div>
       </div>
       <div class="addon-item" data-addon="addon-ceramic" onclick="toggleAddon(this, 80)">
-        <div class="addon-check"></div>
-        <div class="addon-name" data-en="Spray Ceramic Sealant" data-es="Sellador Cerámico en Spray">Spray Ceramic Sealant</div>
-        <div class="addon-desc" data-en="6–8 months of protection" data-es="6 a 8 meses de protección">6–8 months of protection</div>
-        <div class="addon-price">$80</div>
+        <div class="ad-top"><div><div class="addon-name" data-en="Spray Ceramic Sealant" data-es="Sellador Cerámico en Spray">Spray Ceramic Sealant</div><div class="addon-time" data-en="Adds about 30 min" data-es="Agrega unos 30 min">Adds about 30 min</div></div><div class="addon-price">$80</div></div>
+        <p class="addon-desc" data-en="6 to 8 months of protection." data-es="6 a 8 meses de protección.">6 to 8 months of protection.</p>
+        <div class="addon-btn"><span class="ab-add" data-en="Add" data-es="Agregar">Add</span><span class="ab-added" data-en="Added" data-es="Agregado">Added</span></div>
       </div>
       <div class="addon-item" data-addon="addon-seat" onclick="toggleAddon(this, 75)">
-        <div class="addon-check"></div>
-        <div class="addon-name" data-en="Seat & Carpet Shampoo" data-es="Shampoo de Asientos y Alfombras">Seat & Carpet Shampoo</div>
-        <div class="addon-desc" data-en="Removal of stains & contamination" data-es="Eliminación de manchas y contaminación">Removal of stains & contamination</div>
-        <div class="addon-price">$75</div>
+        <div class="ad-top"><div><div class="addon-name" data-en="Seat &amp; Carpet Shampoo" data-es="Shampoo de Asientos y Alfombras">Seat &amp; Carpet Shampoo</div><div class="addon-time" data-en="Adds about 45 min" data-es="Agrega unos 45 min">Adds about 45 min</div></div><div class="addon-price">$75</div></div>
+        <p class="addon-desc" data-en="Removes stains and deep contamination." data-es="Elimina manchas y contaminación profunda.">Removes stains and deep contamination.</p>
+        <div class="addon-btn"><span class="ab-add" data-en="Add" data-es="Agregar">Add</span><span class="ab-added" data-en="Added" data-es="Agregado">Added</span></div>
       </div>
       <div class="addon-item" data-addon="addon-uv" onclick="toggleAddon(this, 45)">
-        <div class="addon-check"></div>
-        <div class="addon-name" data-en="UV Interior Dressing" data-es="Protección UV para Interior">UV Interior Dressing</div>
-        <div class="addon-desc" data-en="Protects against UV light cracking interior" data-es="Protege el interior contra el agrietamiento por luz UV">Protects against UV light cracking interior</div>
-        <div class="addon-price">$45</div>
+        <div class="ad-top"><div><div class="addon-name" data-en="UV Interior Dressing" data-es="Protección UV para Interior">UV Interior Dressing</div><div class="addon-time" data-en="Adds about 15 min" data-es="Agrega unos 15 min">Adds about 15 min</div></div><div class="addon-price">$45</div></div>
+        <p class="addon-desc" data-en="Protects the interior against UV light and cracking." data-es="Protege el interior contra la luz UV y el agrietamiento.">Protects the interior against UV light and cracking.</p>
+        <div class="addon-btn"><span class="ab-add" data-en="Add" data-es="Agregar">Add</span><span class="ab-added" data-en="Added" data-es="Agregado">Added</span></div>
       </div>
     </div>
-    <div class="addon-total-bar" id="addonBar">
+    <div class="addon-total-bar visible" id="addonBar">
       <div>
-        <div class="addon-total-label" data-en="Selected Add-Ons Total" data-es="Total de Extras Seleccionados">Selected Add-Ons Total</div>
-        <div class="addon-total-items" id="addonItems">No add-ons selected</div>
+        <div class="addon-total-label" id="addonItems" data-en="No add-ons selected" data-es="Sin extras seleccionados">No add-ons selected</div>
+        <div class="addon-total-amount">$<span id="addonTotal">0</span></div>
       </div>
-      <div class="addon-total-amount">$<span id="addonTotal">0</span></div>
-      <a href="#booking" class="book-this-btn" data-add-addons style="width:auto;padding:.75rem 1.8rem;" onclick="event.stopPropagation()" data-en="Book with Add-Ons" data-es="Reservar con Extras">Book with Add-Ons</a>
+      <a href="#booking" class="ad-go" data-add-addons onclick="event.stopPropagation()" data-en="Book with Add-Ons" data-es="Reservar con Extras">Book with Add-Ons</a>
     </div>
     </div>
   </section>
@@ -863,8 +853,10 @@
         addonNames = addonNames.filter(n => n !== el.querySelector('.addon-name').textContent);
       }
       document.getElementById('addonTotal').textContent = addonTotal;
-      document.getElementById('addonItems').textContent = addonNames.length ? addonNames.join(' · ') : (currentLang === 'es' ? 'Sin servicios extra seleccionados' : 'No add-ons selected');
-      document.getElementById('addonBar').classList.toggle('visible', addonTotal > 0);
+      const n = addonNames.length, ai = document.getElementById('addonItems');
+      ai.setAttribute('data-en', n ? n + ' add-on' + (n > 1 ? 's' : '') + ' selected' : 'No add-ons selected');
+      ai.setAttribute('data-es', n ? n + ' extra' + (n > 1 ? 's' : '') + ' seleccionado' + (n > 1 ? 's' : '') : 'Sin extras seleccionados');
+      ai.textContent = ai.getAttribute(currentLang === 'es' ? 'data-es' : 'data-en');
     }
 
     // ── SERVICE CARD TOGGLE ──

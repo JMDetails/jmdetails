@@ -1516,3 +1516,44 @@ body.bk-lock { overflow:hidden; }
 @media(max-width:900px){.hero-serving{margin-top:1.6rem}.hero-serving p{font-size:.62rem;letter-spacing:.12em}}
 .hero-serving{opacity:0;animation:fadeUp .8s 1.3s forwards}
 @media(prefers-reduced-motion:reduce){.hero-serving{opacity:1;animation:none}}
+
+/* ===== Add-ons: bigger tiles ===== */
+.addons-section{min-height:0;display:block;position:relative;padding:5rem 2rem 4rem;background:linear-gradient(180deg,rgba(17,20,24,.78),var(--dark2) 420px),url('img007.jpg') center top/cover}
+.ad-wrap{max-width:1180px;margin:0 auto}
+.addons-section .section-eyebrow{color:#5fb4ff;font-weight:700;font-size:.8rem;letter-spacing:.2em;text-shadow:0 0 12px rgba(0,0,0,.95)}
+.ad-title{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;margin:.3rem 0 .6rem}
+.ad-sub{color:#c3cedd;max-width:36em;line-height:1.6;margin:0 0 2rem}
+.addons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:0}
+.addon-item{display:flex;flex-direction:column;background:var(--dark3);backdrop-filter:none;border:1px solid rgba(255,255,255,.08);padding:1.6rem;cursor:pointer;transition:border-color .2s,background .2s}
+.addon-item:hover{transform:none;box-shadow:none;border-color:rgba(86,174,255,.6)!important;background:var(--dark3)}
+.addon-item.selected{background:#14202e!important;border-color:var(--blue)!important;box-shadow:none}
+.ad-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.addon-name{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:1.7rem;line-height:1.05;letter-spacing:0;margin:0}
+.addon-time{color:var(--gray);font-size:.78rem;margin-top:.35rem}
+.addon-price{font-family:var(--font-display);font-weight:700;font-size:2.2rem;line-height:1;color:#fff}
+.addon-desc{color:#c3cedd;font-size:.92rem;line-height:1.55;margin:1rem 0 1.3rem;flex:1}
+.addon-btn{display:block;text-align:center;padding:.85rem;border:1px solid rgba(86,174,255,.55);color:#7cc0ff;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.addon-btn .ab-added{display:none}
+.addon-item.selected .addon-btn{background:var(--blue);border-color:var(--blue);color:#fff}
+.addon-item.selected .addon-btn .ab-add{display:none}
+.addon-item.selected .addon-btn .ab-added{display:inline}
+.addon-total-bar,.addon-total-bar.visible{position:sticky;bottom:12px;transform:none;margin-top:1.4rem;padding:1rem 1.4rem;background:#0b1118;backdrop-filter:none;border:1px solid rgba(86,174,255,.35);box-shadow:0 10px 30px rgba(0,0,0,.5);flex-wrap:nowrap}
+.addon-total-label{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.addon-total-amount{font-family:var(--font-display);font-weight:700;font-size:2rem;color:#fff;line-height:1.1}
+.ad-go{background:var(--blue);color:#fff;padding:.95rem 1.6rem;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.ad-go:hover{background:var(--blue-light)}
+@media(max-width:900px){
+.addons-section{padding:3.5rem 1rem 3rem}
+.addons-grid{grid-template-columns:1fr;gap:10px}
+.addon-item{display:grid;grid-template-columns:1fr auto;column-gap:1rem;padding:1.1rem}
+.ad-top{display:contents}
+.ad-top>div:first-child{grid-column:1}
+.addon-name{font-size:1.4rem}
+.addon-price{grid-column:2;grid-row:1;font-size:1.8rem}
+.addon-desc,.addon-btn{grid-column:1/3}
+.addon-desc{margin:.6rem 0 .9rem;font-size:.88rem}
+.addon-btn{padding:.7rem}
+.addon-total-bar,.addon-total-bar.visible{padding:.8rem 1rem;gap:.6rem}
+.ad-go{padding:.8rem 1rem;font-size:.72rem}
+.addon-total-amount{font-size:1.6rem}
+}
