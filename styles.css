@@ -1506,3 +1506,5 @@ body.bk-lock { overflow:hidden; }
 .finder-section .section-eyebrow{color:#5fb4ff;font-weight:700;font-size:.8rem;letter-spacing:.2em;text-shadow:0 0 12px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9)}
 .finder-section .section-eyebrow::before{background:var(--blue-light)}
 @media(max-width:900px){.finder-section .section-eyebrow{font-size:.88rem;letter-spacing:.16em}}
+.hero-title{font-size:clamp(3.6rem,9.5vw,8.6rem);line-height:.92}
+@media(max-width:900px){.hero-title{font-size:clamp(3rem,13.5vw,5rem)}}
