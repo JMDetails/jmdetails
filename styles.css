@@ -1508,3 +1508,9 @@ body.bk-lock { overflow:hidden; }
 @media(max-width:900px){.finder-section .section-eyebrow{font-size:.88rem;letter-spacing:.16em}}
 .hero-title{font-size:clamp(3.6rem,9.5vw,8.6rem);line-height:.92}
 @media(max-width:900px){.hero-title{font-size:clamp(3rem,13.5vw,5rem)}}
+.about-strip{justify-content:center}
+.about-strip-info{text-align:center}
+.hero-serving{position:relative;z-index:2;margin-top:2.2rem;display:flex;flex-direction:column;gap:.45rem;text-align:center}
+.hero-serving p{margin:0;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:#c9d6e8;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.hero-serving strong{color:var(--blue-light);font-weight:600}
+@media(max-width:900px){.hero-serving{margin-top:1.6rem}.hero-serving p{font-size:.62rem;letter-spacing:.12em}}
