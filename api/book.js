@@ -76,7 +76,7 @@ module.exports = async (req, res) => {
 
   let checkoutUrl = '';
   if (payMode === 'now') {
-    try { checkoutUrl = await S.createCheckout({ ids: b.items, name, dateStr: b.date, timeStr: b.time, lang, ref: 'now' }); } catch (e) { checkoutUrl = ''; }
+    try { checkoutUrl = await S.createCheckout({ ids: b.items, name, dateStr: b.date, timeStr: b.time, lang, ref: 'now' }); } catch (e) { checkoutUrl = ''; console.error('stripe checkout failed:', e && e.message); }
   }
 
   // texts are best-effort: the booking is already on the calendar

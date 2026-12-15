@@ -307,5 +307,79 @@
       }
     }
   ],
-  "smsEnabled": false
+  "smsEnabled": false,
+  "plans": [
+    {
+      "id": "plan-small-weekly",
+      "size": "small",
+      "freq": "weekly",
+      "price": 65,
+      "interval": "week",
+      "intervalCount": 1,
+      "name": {
+        "en": "Maintenance Plan · Weekly · Small Vehicles",
+        "es": "Plan de mantenimiento · Semanal · Vehículos pequeños"
+      }
+    },
+    {
+      "id": "plan-small-biweekly",
+      "size": "small",
+      "freq": "biweekly",
+      "price": 85,
+      "interval": "week",
+      "intervalCount": 2,
+      "name": {
+        "en": "Maintenance Plan · Bi-Weekly · Small Vehicles",
+        "es": "Plan de mantenimiento · Quincenal · Vehículos pequeños"
+      }
+    },
+    {
+      "id": "plan-small-monthly",
+      "size": "small",
+      "freq": "monthly",
+      "price": 100,
+      "interval": "month",
+      "intervalCount": 1,
+      "name": {
+        "en": "Maintenance Plan · Monthly · Small Vehicles",
+        "es": "Plan de mantenimiento · Mensual · Vehículos pequeños"
+      }
+    },
+    {
+      "id": "plan-large-weekly",
+      "size": "large",
+      "freq": "weekly",
+      "price": 75,
+      "interval": "week",
+      "intervalCount": 1,
+      "name": {
+        "en": "Maintenance Plan · Weekly · Large Vehicles",
+        "es": "Plan de mantenimiento · Semanal · Vehículos grandes"
+      }
+    },
+    {
+      "id": "plan-large-biweekly",
+      "size": "large",
+      "freq": "biweekly",
+      "price": 95,
+      "interval": "week",
+      "intervalCount": 2,
+      "name": {
+        "en": "Maintenance Plan · Bi-Weekly · Large Vehicles",
+        "es": "Plan de mantenimiento · Quincenal · Vehículos grandes"
+      }
+    },
+    {
+      "id": "plan-large-monthly",
+      "size": "large",
+      "freq": "monthly",
+      "price": 120,
+      "interval": "month",
+      "intervalCount": 1,
+      "name": {
+        "en": "Maintenance Plan · Monthly · Large Vehicles",
+        "es": "Plan de mantenimiento · Mensual · Vehículos grandes"
+      }
+    }
+  ]
 }

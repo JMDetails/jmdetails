@@ -35,7 +35,46 @@ async function createCheckout({ ids, name, dateStr, timeStr, lang, ref }) {
     body: p
   });
   const j = await r.json();
-  if (!r.ok || !j.url) throw new Error('stripe');
+  if (!r.ok || !j.url) throw new Error('stripe ' + r.status + ': ' + ((j.error && (j.error.code || j.error.type) ? (j.error.code || j.error.type) + ' - ' : '') + (j.error && j.error.message || 'no url')));
+  return j.url;
+}
+
+// Maintenance plan: recurring Checkout Session (Stripe Billing). Price comes from catalog.json.
+async function createSubscription({ planId, lang }) {
+  const plan = (L.catalog.plans || []).find(x => x.id === planId);
+  if (!plan) throw new Error('plan');
+  const es = lang === 'es';
+  const p = new URLSearchParams();
+  p.set('mode', 'subscription');
+  p.set('success_url', `${SITE}/?plan=1#maintenance`);
+  p.set('cancel_url', `${SITE}/?plan=0#maintenance`);
+  p.set('locale', es ? 'es' : 'en');
+  p.set('billing_address_collection', 'required');
+  p.set('phone_number_collection[enabled]', 'true');
+  p.set('custom_fields[0][key]', 'vehicle');
+  p.set('custom_fields[0][label][type]', 'custom');
+  p.set('custom_fields[0][label][custom]', es ? 'Vehículo (año, marca, modelo)' : 'Vehicle (year, make, model)');
+  p.set('custom_fields[0][type]', 'text');
+  p.set('custom_fields[1][key]', 'service_address');
+  p.set('custom_fields[1][label][type]', 'custom');
+  p.set('custom_fields[1][label][custom]', es ? 'Dirección del servicio' : 'Service address');
+  p.set('custom_fields[1][type]', 'text');
+  p.set('line_items[0][quantity]', '1');
+  p.set('line_items[0][price_data][currency]', 'usd');
+  p.set('line_items[0][price_data][unit_amount]', String(plan.price * 100));
+  p.set('line_items[0][price_data][recurring][interval]', plan.interval);
+  p.set('line_items[0][price_data][recurring][interval_count]', String(plan.intervalCount));
+  p.set('line_items[0][price_data][product_data][name]', plan.name[es ? 'es' : 'en']);
+  p.set('subscription_data[metadata][plan]', plan.id);
+  p.set('subscription_data[description]', plan.name.en);
+  p.set('metadata[plan]', plan.id);
+  const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: p
+  });
+  const j = await r.json();
+  if (!r.ok || !j.url) throw new Error('stripe ' + r.status + ': ' + ((j.error && (j.error.code || j.error.type) ? (j.error.code || j.error.type) + ' - ' : '') + (j.error && j.error.message || 'no url')));
   return j.url;
 }
 
@@ -56,4 +95,4 @@ function readPayToken(tok) {
   try { const d = JSON.parse(Buffer.from(body, 'base64url').toString()); return Array.isArray(d.i) ? d : null; } catch (e) { return null; }
 }
 
-module.exports = { enabled, createCheckout, payLink, readPayToken };
+module.exports = { enabled, createCheckout, createSubscription, payLink, readPayToken };

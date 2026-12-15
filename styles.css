@@ -1573,3 +1573,10 @@ body.bk-lock { overflow:hidden; }
 .bk-pay-opt span { font-size:.72rem; color:var(--gray); }
 .bk-pay-opt.on { border-color:var(--blue); background:rgba(30,144,255,.12); }
 .bk-pay-opt:focus-visible { outline:2px solid var(--blue-light); outline-offset:2px; }
+
+/* Maintenance plans: Start plan buttons + return banner */
+.mp-start { margin-top:1rem; width:100%; background:var(--blue); color:#fff; border:0; border-radius:8px; padding:.7rem 1rem; font-family:inherit; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+.mp-start:hover { background:var(--blue-light); }
+.mp-start:disabled { opacity:.6; cursor:default; }
+.mp-start:focus-visible { outline:2px solid var(--blue-light); outline-offset:2px; }
+.mp-banner { background:rgba(30,144,255,.12); border:1px solid var(--blue); border-radius:10px; padding:1rem 1.2rem; margin:0 0 1.6rem; font-size:.9rem; line-height:1.6; color:#fff; text-align:center; }

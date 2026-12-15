@@ -451,11 +451,42 @@
       if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
         fab.classList.toggle('away', en[0].isIntersecting); renderFab();
       }, { threshold: 0.05 }).observe(sec);
-      onLang(); render(); syncAddonCards(); fetchAvail(); returnFromPay();
+      onLang(); render(); syncAddonCards(); fetchAvail(); returnFromPay(); initPlans();
     }).catch(function () {
       var m = $('#bkMain'); m.textContent = 'Online booking is unavailable right now. Call or text (305) 927-8595.';
     });
   }
+  // ───── maintenance plans on Stripe (buttons appear only when the server has its Stripe key) ─────
+  function initPlans() {
+    var btns = $$('[data-start-plan]'); if (!btns.length || !(cat.payment && cat.payment.stripeEnabled === true)) { planReturn(); return; }
+    fetch('/api/stripe-status', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.stripe) return;
+      btns.forEach(function (b) { b.hidden = false; });
+      var n = $('#mpNote'), f = $('#faqPlan');
+      var en = 'Tap Start plan to set up automatic payments. You pay the per-visit price on your schedule, and we text you to book your first visit. Cancel anytime by calling or texting us.';
+      var es = 'Toca Empezar plan para configurar pagos automáticos. Pagas el precio por visita según tu calendario y te escribimos para agendar tu primera visita. Cancela cuando quieras llamando o escribiendo.';
+      [n, f].forEach(function (el) { if (el) { el.setAttribute('data-en', en); el.setAttribute('data-es', es); el.textContent = lang() === 'es' ? es : en; } });
+    }).catch(function () {});
+    planReturn();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-start-plan]'); if (!b || b.disabled) return;
+    e.preventDefault(); var label = b.textContent; b.disabled = true; b.textContent = t('Opening…', 'Abriendo…');
+    fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: b.getAttribute('data-start-plan'), lang: lang() }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j.url) { window.location.href = j.url; return; } throw 0; })
+      .catch(function () { b.disabled = false; b.textContent = label; toast(t('Couldn’t open the payment page. Please call or text ' + cat.owner.displayPhone + '.', 'No pudimos abrir la página de pago. Llama o escribe al ' + cat.owner.displayPhone + '.')); });
+  }, true);
+  function planReturn() {
+    var q = /[?&]plan=([01])/.exec(location.search); if (!q) return;
+    var ok = q[1] === '1', host = $('#maintenance .mp-wrap'); if (!host) return;
+    var d = el('div', 'mp-banner', ok
+      ? t('You’re signed up. We’ll text you to schedule your first visit. Questions? Call or text ' + cat.owner.displayPhone + '.', 'Quedaste inscrito. Te escribiremos para agendar tu primera visita. ¿Preguntas? Llama o escribe al ' + cat.owner.displayPhone + '.')
+      : t('No problem, nothing was charged. You can start a plan anytime.', 'No hay problema, no se cobró nada. Puedes empezar un plan cuando quieras.'));
+    host.insertBefore(d, host.firstChild);
+    try { history.replaceState(null, '', location.pathname + '#maintenance'); } catch (e2) {}
+  }
+
   // back from Stripe Checkout: ?paid=1 (paid) or ?paid=0 (closed the payment page)
   function returnFromPay() {
     var q = /[?&]paid=([01])/.exec(location.search); if (!q) return;
