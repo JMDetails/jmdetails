@@ -25,14 +25,14 @@ module.exports = async (req, res) => {
   if (typeof b.t === 'number' && Date.now() - b.t < 4000) return res.status(400).json({ error: 'invalid', field: 'form' });
 
   const lang = b.lang === 'es' ? 'es' : 'en';
-  const name = L.clean(b.name, 80), email = L.clean(b.email, 120), address = L.clean(b.address, 200);
+  const name = L.clean(b.name, 80), address = L.clean(b.address, 200);
   const vehicle = L.clean(b.vehicle, 100), notes = L.clean(b.notes, 500);
   let digits = String(b.phone || '').replace(/\D/g, '');
   if (digits.length === 11 && digits[0] === '1') digits = digits.slice(1);
   const bad = f => res.status(400).json({ error: 'invalid', field: f });
   if (name.length < 2) return bad('name');
   if (digits.length !== 10) return bad('phone');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return bad('email');
+  if (vehicle.length < 3) return bad('vehicle');
   if (address.length < 6) return bad('address');
   if (L.catalog.smsEnabled && b.consent !== true) return bad('consent');
   if (!L.isDate(b.date) || !L.isTime(b.time)) return bad('time');
@@ -54,8 +54,8 @@ module.exports = async (req, res) => {
 
     const services = cart.lines.map(l => `• ${lineName(l, 'en')} — $${l.price}`).join('\n');
     const description = [
-      `Customer: ${name}`, `Phone: ${digits}`, `Email: ${email}`, `Address: ${address}`,
-      vehicle && `Vehicle: ${vehicle}`, '', services, '', `Total: $${cart.total}`,
+      `Customer: ${name}`, `Phone: ${digits}`, `Address: ${address}`,
+      `Vehicle: ${vehicle}`, '', services, '', `Total: $${cart.total}`,
       cart.maintenance ? `MAINTENANCE PLAN (${cart.maintenance.freq}) — payment through JIM` : 'Payment: after service',
       notes && `\nNotes: ${notes}`, `\nBooked on jmdetailsmiami.com (${lang.toUpperCase()})`
     ].filter(x => x !== '' && x !== false && x !== undefined).join('\n');

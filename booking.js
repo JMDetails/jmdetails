@@ -213,7 +213,7 @@
     var f = $('#bkForm'); if (!f) return false;
     var v = function (n) { return (f.elements[n].value || '').trim(); };
     return v('name').length >= 2 && v('phone').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '').length === 10 &&
-      /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')) && v('address').length >= 6 && (!cat.smsEnabled || f.elements.consent.checked);
+      v('vehicle').length >= 3 && v('address').length >= 6 && (!cat.smsEnabled || f.elements.consent.checked);
   }
   function renderSummary() {
     var box = $('#bkSummary'); if (!box) return;
@@ -329,8 +329,7 @@
     state.submitting = true; renderSummary();
     var body = {
       items: state.cart, date: state.date, time: state.time, lang: lang(),
-      name: f.elements.name.value, phone: f.elements.phone.value, email: f.elements.email.value,
-      address: f.elements.address.value, vehicle: f.elements.vehicle.value, notes: f.elements.notes.value,
+      name: f.elements.name.value, phone: f.elements.phone.value,       address: f.elements.address.value, vehicle: f.elements.vehicle.value, notes: f.elements.notes.value,
       consent: cat.smsEnabled ? f.elements.consent.checked : false, website: f.elements.website.value, t: Date.now() - formStart
     };
     body.t = Date.now() - (formStart + 0); // elapsed ms; server rejects < 4s
@@ -345,7 +344,7 @@
           renderCalendar(); renderSummary(); fetchAvail();
           setMsg(t('That time was just booked. Please pick another.', 'Ese horario acaba de reservarse. Elige otro.'));
         } else if (res.s === 400) {
-          var map = { name: ['name', 'nombre'], phone: ['phone number', 'teléfono'], email: ['email', 'correo'], address: ['address', 'dirección'], consent: ['text-message consent', 'consentimiento de mensajes'], time: ['date and time', 'fecha y hora'], form: ['form (try again in a moment)', 'formulario (intenta de nuevo en un momento)'], cart: ['services', 'servicios'] };
+          var map = { name: ['name', 'nombre'], phone: ['phone number', 'teléfono'], vehicle: ['vehicle', 'vehículo'], address: ['address', 'dirección'], consent: ['text-message consent', 'consentimiento de mensajes'], time: ['date and time', 'fecha y hora'], form: ['form (try again in a moment)', 'formulario (intenta de nuevo en un momento)'], cart: ['services', 'servicios'] };
           var fld = map[res.j.field] || ['details', 'datos'];
           setMsg(t('Please check your ' + fld[0] + '.', 'Revisa tu ' + fld[1] + '.'));
         } else if (res.s === 429) setMsg(t('Too many attempts. Please try again later or call ' + cat.owner.displayPhone + '.', 'Demasiados intentos. Intenta más tarde o llama al ' + cat.owner.displayPhone + '.'));
