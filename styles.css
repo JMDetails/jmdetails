@@ -1499,3 +1499,7 @@ body.bk-lock { overflow:hidden; }
 .pk-wrap{max-width:1360px}
 .pk-section{padding-left:2rem;padding-right:2rem}
 }
+@media(max-width:900px){
+.finder-section{background:linear-gradient(rgba(9,12,17,.5),rgba(9,12,17,.7)),url('img015.jpg') 38% center/cover;padding:4rem 1rem}
+.finder-box{background:rgba(20,24,30,.82)}
+}
