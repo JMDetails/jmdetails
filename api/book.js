@@ -1,5 +1,6 @@
 'use strict';
 const L = require('./_lib');
+const S = require('./_stripe');
 
 const fmtDateLong = (dateStr, lang) => new Intl.DateTimeFormat(lang === 'es' ? 'es-US' : 'en-US', {
   timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric'
@@ -40,10 +41,12 @@ module.exports = async (req, res) => {
   const cart = L.priceCart(b.items);
   if (cart.error) return bad('cart');
 
+  const payMode = S.enabled() && !cart.maintenance ? (b.pay === 'now' ? 'now' : 'later') : 'none';
   const phone = '+1' + digits;
   const startMs = L.zonedToUtcMs(b.date, b.time);
   const endMs = startMs + cart.minutes * 60000;
 
+  const payUrl = payMode === 'none' ? '' : S.payLink({ ids: b.items, name, dateStr: b.date, timeStr: b.time, lang });
   try {
     // re-check the slot right now (someone may have taken it while this person was filling the form)
     const busy = await L.getBusy(startMs - 86400000, endMs + 86400000);
@@ -56,7 +59,9 @@ module.exports = async (req, res) => {
     const description = [
       `Customer: ${name}`, `Phone: ${digits}`, `Address: ${address}`,
       `Vehicle: ${vehicle}`, '', services, '', `Total: $${cart.total}`,
-      cart.maintenance ? `MAINTENANCE PLAN (${cart.maintenance.freq}) — payment through JIM` : 'Payment: after service',
+      cart.maintenance ? `MAINTENANCE PLAN (${cart.maintenance.freq}) — payment through JIM`
+        : payMode === 'now' ? `PAYMENT: customer chose to pay online now (Stripe). Check Stripe to confirm it was paid; if not, send this link: ${payUrl}`
+        : payMode === 'later' ? `PAYMENT: pay after service. Send/open this link for the exact total: ${payUrl}` : 'Payment: after service',
       notes && `\nNotes: ${notes}`, `\nBooked on jmdetailsmiami.com (${lang.toUpperCase()})`
     ].filter(x => x !== '' && x !== false && x !== undefined).join('\n');
 
@@ -67,6 +72,11 @@ module.exports = async (req, res) => {
   } catch (e) {
     if (e instanceof L.ConfigError) return res.status(503).json({ error: 'unavailable' });
     return res.status(503).json({ error: 'unavailable' });
+  }
+
+  let checkoutUrl = '';
+  if (payMode === 'now') {
+    try { checkoutUrl = await S.createCheckout({ ids: b.items, name, dateStr: b.date, timeStr: b.time, lang, ref: 'now' }); } catch (e) { checkoutUrl = ''; }
   }
 
   // texts are best-effort: the booking is already on the calendar
@@ -80,10 +90,10 @@ module.exports = async (req, res) => {
   const jim = L.catalog.payment.jimUrl;
   const clientMsg = lang === 'es'
     ? `JM Details: Hola ${first}, tu cita está confirmada para ${when('es')} en ${address}. Total: $${cart.total}. ` +
-      (cart.maintenance ? `Tu plan de mantenimiento se paga por JIM${jim ? ': ' + jim : ' (te enviaremos el enlace)'}. ` : 'Pagas después del servicio. ') +
+      (cart.maintenance ? `Tu plan de mantenimiento se paga por JIM${jim ? ': ' + jim : ' (te enviaremos el enlace)'}. ` : (checkoutUrl ? 'Pagas en línea al reservar. ' : 'Pagas después del servicio' + (payUrl ? ': ' + payUrl : '') + '. ')) +
       `Preguntas: ${L.catalog.owner.displayPhone}. Responde STOP para cancelar mensajes.`
     : `JM Details: Hi ${first}, your appointment is confirmed for ${when('en')} at ${address}. Total: $${cart.total}. ` +
-      (cart.maintenance ? `Your maintenance plan is paid through JIM${jim ? ': ' + jim : " (we'll send you the link)"}. ` : 'You pay after the service. ') +
+      (cart.maintenance ? `Your maintenance plan is paid through JIM${jim ? ': ' + jim : " (we'll send you the link)"}. ` : (checkoutUrl ? 'You are paying online at booking. ' : 'You pay after the service' + (payUrl ? ': ' + payUrl : '') + '. ')) +
       `Questions? ${L.catalog.owner.displayPhone}. Reply STOP to opt out.`;
   if (L.catalog.smsEnabled) {
     await Promise.all([
@@ -97,6 +107,7 @@ module.exports = async (req, res) => {
     booking: {
       date: b.date, time: b.time, minutes: cart.minutes, total: cart.total,
       maintenance: cart.maintenance ? { price: cart.maintenance.price, jimUrl: jim || '' } : null,
+      pay: payMode, checkoutUrl, payUrl: payMode === 'later' ? payUrl : '',
       sms
     }
   });

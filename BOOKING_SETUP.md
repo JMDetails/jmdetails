@@ -38,3 +38,11 @@ On your iPhone: Settings → Calendar → Accounts → Add Account → Google, a
 - Prices and service lengths are also in `catalog.json`. The server uses these, not the browser, so customers cannot change a price.
 - Maintenance plans: customers book a regular detail first (mention the plan in notes). The Maintenance section has a "Pay for Your Plan with JIM" button linking to https://pay.jim.com/jmdetails. You set them up on the plan after that first visit.
 - Two people booking the exact same slot in the same second could both get through. This is rare, and you would see both on your calendar.
+
+## Stripe (pay now or after service)
+1. Create a Stripe account (stripe.com), finish business verification and add your bank for payouts.
+2. In Stripe, turn on Apple Pay / cards under Settings, Payment methods.
+3. Developers, API keys: copy the **Secret key** (starts `sk_live_`; use `sk_test_` first to try it).
+4. In Vercel, Project, Settings, Environment Variables, add `STRIPE_SECRET_KEY` (and optionally `PAY_LINK_SECRET`, any long random text). Redeploy.
+5. In `catalog.json` set `"payment": { "stripeEnabled": true }` and push.
+Pay-after-service links are in each calendar event's description; open or text it to the customer when the job is done.

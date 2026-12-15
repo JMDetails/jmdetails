@@ -1,5 +1,6 @@
 'use strict';
 const L = require('./_lib');
+const S = require('./_stripe');
 
 // GET /api/availability?month=YYYY-MM&minutes=180
 // -> { days: { "2026-12-15": ["07:00","07:30", ...], ... } }  (only days that still have openings)
@@ -21,7 +22,7 @@ module.exports = async (req, res) => {
     for (let d = `${month}-01`; d.startsWith(month); d = L.addDays(d, 1)) {
       if (d >= today && d <= last) dates.push(d);
     }
-    if (!dates.length) return res.status(200).json({ days: {} });
+    if (!dates.length) return res.status(200).json({ days: {}, stripe: S.enabled() });
 
     const busy = await L.getBusy(L.zonedToUtcMs(dates[0], '00:00'), L.zonedToUtcMs(L.addDays(dates[dates.length - 1], 1), '00:00'));
     const now = Date.now(); const days = {};
@@ -29,7 +30,7 @@ module.exports = async (req, res) => {
       const slots = L.slotsForDay(d, minutes, busy, now).map(ms => L.localParts(ms).time);
       if (slots.length) days[d] = slots;
     }
-    return res.status(200).json({ days });
+    return res.status(200).json({ days, stripe: S.enabled() });
   } catch (e) {
     return res.status(503).json({ error: 'unavailable' });
   }

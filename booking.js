@@ -4,7 +4,7 @@
   var CART_KEY = 'jmCart';
   var cat = null, items = {}, state = {
     cart: [], month: null, avail: null, availKey: '', loading: false, error: '',
-    date: '', time: '', submitting: false
+    date: '', time: '', pay: 'later', submitting: false
   };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -83,7 +83,7 @@
         if (state.availKey !== key) return;
         state.loading = false;
         if (!res.ok) { state.error = 'unavailable'; state.avail = null; }
-        else state.avail = res.j.days || {};
+        else { state.avail = res.j.days || {}; state.stripeLive = res.j.stripe === true; }
         renderCalendar(); renderSummary();
       })
       .catch(function () { if (state.availKey !== key) return; state.loading = false; state.error = 'unavailable'; renderCalendar(); });
@@ -232,10 +232,23 @@
     if (!(state.date && state.time)) when.classList.add('muted');
     box.appendChild(when);
     var plan = m && m.group === 'maintenance';
-    box.appendChild(el('p', 'bk-sum-pay', plan
+    var stripeOn = cat.payment && cat.payment.stripeEnabled === true && state.stripeLive === true && !plan;
+    if (stripeOn && state.cart.length) {
+      var pg = el('div', 'bk-paychoice'); pg.setAttribute('role', 'radiogroup');
+      [['later', t('Pay after the service', 'Pagar después del servicio'), t('Nothing due today', 'Nada que pagar hoy')],
+       ['now', t('Pay now, online', 'Pagar ahora en línea'), t('Card or Apple Pay · ', 'Tarjeta o Apple Pay · ') + money(tt.total)]].forEach(function (o) {
+        var b = el('button', 'bk-pay-opt' + (state.pay === o[0] ? ' on' : ''));
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', state.pay === o[0] ? 'true' : 'false');
+        b.appendChild(el('strong', null, o[1])); b.appendChild(el('span', null, o[2]));
+        b.addEventListener('click', function () { state.pay = o[0]; renderSummary(); });
+        pg.appendChild(b);
+      });
+      box.appendChild(pg);
+    } else box.appendChild(el('p', 'bk-sum-pay', plan
       ? t('Maintenance plans are paid through JIM. We’ll send you the details after you book.', 'Los planes de mantenimiento se pagan por JIM. Te enviaremos los detalles al reservar.')
       : t('No payment now. You pay after the service.', 'No pagas ahora. Pagas después del servicio.')));
-    var btn = el('button', 'bk-confirm', state.submitting ? t('Booking…', 'Reservando…') : t('Confirm booking', 'Confirmar reserva'));
+    var payNow = stripeOn && state.pay === 'now';
+    var btn = el('button', 'bk-confirm', state.submitting ? t('Booking…', 'Reservando…') : payNow ? t('Book and pay ', 'Reservar y pagar ') + money(tt.total) : t('Confirm booking', 'Confirmar reserva'));
     btn.type = 'button';
     var ready = m && state.date && state.time && formOk() && !state.submitting;
     btn.disabled = !ready;
@@ -332,14 +345,17 @@
     var body = {
       items: state.cart, date: state.date, time: state.time, lang: lang(),
       name: f.elements.name.value, phone: f.elements.phone.value,       address: f.elements.address.value, vehicle: f.elements.vehicle.value, notes: f.elements.notes.value,
-      consent: cat.smsEnabled ? f.elements.consent.checked : false, website: f.elements.website.value, t: Date.now() - formStart
+      pay: state.pay, consent: cat.smsEnabled ? f.elements.consent.checked : false, website: f.elements.website.value, t: Date.now() - formStart
     };
     body.t = Date.now() - (formStart + 0); // elapsed ms; server rejects < 4s
     fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (res) {
         state.submitting = false;
-        if (res.s === 200 && res.j.ok) return done(res.j.booking, body);
+        if (res.s === 200 && res.j.ok) {
+          if (res.j.booking && res.j.booking.checkoutUrl) { state.cart = []; save(); window.location.href = res.j.booking.checkoutUrl; return; }
+          return done(res.j.booking, body);
+        }
         renderSummary();
         if (res.s === 409) {
           state.date = ''; state.time = ''; state.avail = null; state.availKey = '';
@@ -374,6 +390,10 @@
         var a = el('a', 'bk-confirm', t('Pay with JIM', 'Pagar con JIM')); a.href = b.maintenance.jimUrl; a.target = '_blank'; a.rel = 'noopener'; box.appendChild(a);
       } else box.appendChild(el('p', null, t('We’ll text you the JIM payment link shortly.', 'Te enviaremos el enlace de pago de JIM por mensaje.')));
       d.appendChild(box);
+    } else if (b.pay === 'now') {
+      var pb = el('div', 'bk-jim');
+      pb.appendChild(el('p', null, t('We couldn’t open the payment page. No problem, you can pay after the service.', 'No pudimos abrir la página de pago. No hay problema, puedes pagar después del servicio.')));
+      d.appendChild(pb);
     } else d.appendChild(el('p', 'bk-done-pay', t('No payment needed now. You pay after the service.', 'No necesitas pagar ahora. Pagas después del servicio.')));
     d.appendChild(el('p', 'bk-done-note', b.sms && b.sms.client ? t('A confirmation text is on its way to your phone.', 'Te enviamos un mensaje de confirmación a tu teléfono.') : t('Questions or changes? Call or text ' + cat.owner.displayPhone + '.', '¿Preguntas o cambios? Llama o envía un mensaje al ' + cat.owner.displayPhone + '.')));
     var again = el('button', 'bk-chip', t('Book another detail', 'Reservar otro detailing')); again.type = 'button';
@@ -431,10 +451,23 @@
       if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
         fab.classList.toggle('away', en[0].isIntersecting); renderFab();
       }, { threshold: 0.05 }).observe(sec);
-      onLang(); render(); syncAddonCards(); fetchAvail();
+      onLang(); render(); syncAddonCards(); fetchAvail(); returnFromPay();
     }).catch(function () {
       var m = $('#bkMain'); m.textContent = 'Online booking is unavailable right now. Call or text (305) 927-8595.';
     });
+  }
+  // back from Stripe Checkout: ?paid=1 (paid) or ?paid=0 (closed the payment page)
+  function returnFromPay() {
+    var q = /[?&]paid=([01])/.exec(location.search); if (!q) return;
+    var ok = q[1] === '1', main = $('#bkMain'), d = $('#bkDone');
+    main.hidden = true; $('#bkSummary').hidden = true; d.hidden = false; d.textContent = '';
+    d.appendChild(el('div', 'bk-check', ok ? '✓' : '!'));
+    d.appendChild(el('h3', null, ok ? t('Payment received. You’re booked.', 'Pago recibido. Reserva confirmada.') : t('Your time is saved, payment not finished.', 'Tu horario está reservado, el pago no se completó.')));
+    d.appendChild(el('p', 'bk-done-pay', ok ? t('Thank you. We’ll see you at your appointment.', 'Gracias. Nos vemos en tu cita.') : t('No problem, you can pay after the service. Questions? Call or text ' + cat.owner.displayPhone + '.', 'No hay problema, puedes pagar después del servicio. ¿Preguntas? Llama o envía un mensaje al ' + cat.owner.displayPhone + '.')));
+    var again = el('button', 'bk-chip', t('Book another detail', 'Reservar otro detailing')); again.type = 'button';
+    again.addEventListener('click', function () { d.hidden = true; main.hidden = false; $('#bkSummary').hidden = false; render(); });
+    d.appendChild(again);
+    try { history.replaceState(null, '', location.pathname + '#booking'); } catch (e) {}
   }
   function onLang() {
     var f = $('#bkForm'); if (!f) return;

@@ -1,0 +1,59 @@
+'use strict';
+// Stripe Checkout helpers. No SDK: plain fetch to the Stripe REST API.
+// Needs the env var STRIPE_SECRET_KEY (set in Vercel by the site owner).
+const crypto = require('crypto');
+const L = require('./_lib');
+
+const SITE = process.env.SITE_URL || 'https://jmdetailsmiami.com';
+const enabled = () => !!process.env.STRIPE_SECRET_KEY && L.catalog.payment.stripeEnabled === true;
+
+const lineName = (it, lang) => (it.type === 'main' && it.option && it.option[lang] ? `${it.name[lang]} (${it.option[lang]})` : it.name[lang]);
+
+// Prices always come from catalog.json, never from the browser.
+async function createCheckout({ ids, name, dateStr, timeStr, lang, ref }) {
+  const cart = L.priceCart(ids);
+  if (cart.error) throw new Error('cart');
+  const p = new URLSearchParams();
+  p.set('mode', 'payment');
+  p.set('success_url', `${SITE}/?paid=1#booking`);
+  p.set('cancel_url', `${SITE}/?paid=0#booking`);
+  p.set('locale', lang === 'es' ? 'es' : 'en');
+  p.set('billing_address_collection', 'auto');
+  p.set('client_reference_id', String(ref || '').slice(0, 190));
+  p.set('metadata[customer]', String(name || '').slice(0, 80));
+  p.set('metadata[appointment]', `${dateStr || ''} ${timeStr || ''}`.trim());
+  p.set('payment_intent_data[description]', `JM Details — ${String(name || '').slice(0, 60)}`);
+  cart.lines.forEach((l, i) => {
+    p.set(`line_items[${i}][quantity]`, '1');
+    p.set(`line_items[${i}][price_data][currency]`, 'usd');
+    p.set(`line_items[${i}][price_data][unit_amount]`, String(l.price * 100));
+    p.set(`line_items[${i}][price_data][product_data][name]`, lineName(l, lang === 'es' ? 'es' : 'en'));
+  });
+  const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: p
+  });
+  const j = await r.json();
+  if (!r.ok || !j.url) throw new Error('stripe');
+  return j.url;
+}
+
+// ── signed "pay after service" links (never expire; price is recomputed when opened) ──
+const secret = () => process.env.PAY_LINK_SECRET || process.env.STRIPE_SECRET_KEY || '';
+const b64 = s => Buffer.from(s).toString('base64url');
+const sign = s => crypto.createHmac('sha256', secret()).update(s).digest('base64url');
+
+function payLink({ ids, name, dateStr, timeStr, lang }) {
+  const body = b64(JSON.stringify({ i: ids, n: name, d: dateStr, t: timeStr, l: lang === 'es' ? 'es' : 'en' }));
+  return `${SITE}/api/pay?t=${body}.${sign(body)}`;
+}
+function readPayToken(tok) {
+  const [body, sig] = String(tok || '').split('.');
+  if (!body || !sig || !secret()) return null;
+  const good = sign(body);
+  if (sig.length !== good.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(good))) return null;
+  try { const d = JSON.parse(Buffer.from(body, 'base64url').toString()); return Array.isArray(d.i) ? d : null; } catch (e) { return null; }
+}
+
+module.exports = { enabled, createCheckout, payLink, readPayToken };

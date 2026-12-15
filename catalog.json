@@ -36,7 +36,8 @@
     "displayPhone": "(305) 927-8595"
   },
   "payment": {
-    "jimUrl": "https://pay.jim.com/jmdetails"
+    "jimUrl": "https://pay.jim.com/jmdetails",
+    "stripeEnabled": true
   },
   "items": [
     {
