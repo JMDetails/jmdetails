@@ -90,7 +90,12 @@
   }
 
   // ───── rendering ─────
-  function render() { renderCart(); renderCalendar(); renderSummary(); renderFab(); }
+  function render() { renderCart(); renderCalendar(); renderSummary(); renderFab(); updateTextUs(); }
+  function updateTextUs() {
+    var a = document.getElementById('textUs'); if (!a || !cat) return;
+    var msg = state.cart.length ? "Hi JM Details, I'm interested in: " + state.cart.map(function (id) { return items[id].name.en; }).join(', ') + '.' : "Hi JM Details, I'd like to book a detail.";
+    a.href = 'sms:' + cat.owner.phone + '?&body=' + encodeURIComponent(msg);
+  }
 
   function renderCart() {
     var box = $('#bkCart'); if (!box) return;
@@ -435,6 +440,6 @@
     $$('[data-ph-en]', f).forEach(function (i) { i.placeholder = lang() === 'es' ? i.getAttribute('data-ph-es') : i.getAttribute('data-ph-en'); });
     if (cat) { render(); var p = $('#bkPicker'); if (p && !p.hidden) renderPicker(); }
   }
-  window.JMBooking = { onLang: onLang };
+  window.JMBooking = { onLang: onLang, open: function (g) { if (cat) openPicker(g); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

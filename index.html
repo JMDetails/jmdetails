@@ -119,7 +119,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <!-- Vercel Analytics -->
   <script>
@@ -196,6 +196,7 @@
       <a href="#booking" class="btn-primary" data-en="Book a Detail" data-es="Reservar un Detailing">Book a Detail</a>
       <a href="#gallery" class="btn-secondary" data-en="See Our Work" data-es="Ver Nuestro Trabajo">See Our Work</a>
     </div>
+    <div class="next-open" id="nextOpen" hidden></div>
     <div class="hero-stats">
       <div class="stat-item fade-scale"><div class="stat-num">5★</div><div class="stat-label" data-en="Rating" data-es="Calificación">Rating</div></div>
       <div class="stat-item"><div class="stat-num">350+</div><div class="stat-label" data-en="Cars Detailed" data-es="Autos Detallados">Cars Detailed</div></div>
@@ -221,6 +222,33 @@
   
 
   <!-- SERVICES -->
+  <section class="plan-band" id="how">
+    <div class="plan-wrap">
+      <div class="plan-steps">
+        <div><b data-en="Pick a service" data-es="Elige un servicio">Pick a service</b><span data-en="Choose a package and any extras." data-es="Elige un paquete y los extras que quieras.">Choose a package and any extras.</span></div>
+        <div><b data-en="Choose a time" data-es="Escoge un horario">Choose a time</b><span data-en="Only open times show up." data-es="Solo aparecen horarios disponibles.">Only open times show up.</span></div>
+        <div><b data-en="We come to you" data-es="Vamos a ti">We come to you</b><span data-en="Home, work, anywhere local." data-es="Casa, trabajo, donde estés.">Home, work, anywhere local.</span></div>
+        <div><b data-en="Pay after" data-es="Pagas después">Pay after</b><span data-en="Nothing is due when you book." data-es="No pagas al reservar.">Nothing is due when you book.</span></div>
+      </div>
+      <div class="plan-tools">
+        <form id="zipForm" class="zip-form" novalidate>
+          <label for="zipIn" data-en="Do we cover your area?" data-es="¿Cubrimos tu zona?">Do we cover your area?</label>
+          <div class="zip-row"><input id="zipIn" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="ZIP code"><button type="submit" data-en="Check" data-es="Revisar">Check</button></div>
+          <p id="zipOut" class="zip-out" role="status"></p>
+        </form>
+        <a id="textUs" class="text-us" href="sms:+13059278595?&body=Hi%20JM%20Details%2C%20I%27d%20like%20to%20book%20a%20detail." data-en="Text us a question" data-es="Escríbenos un mensaje">Text us a question</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="finder-section" id="finder">
+    <div class="finder-wrap">
+      <p class="section-eyebrow" style="justify-content:center;" data-en="Not sure where to start?" data-es="¿No sabes por dónde empezar?">Not sure where to start?</p>
+      <h2 class="section-title" style="text-align:center;" data-en="Find My Package" data-es="Encuentra Mi Paquete">Find My <em>Package</em></h2>
+      <div class="finder-box" id="finderBox"></div>
+    </div>
+  </section>
+
   <section class="services-section parallax-section" id="services">
     <div class="parallax-bg" style="background-image:url('img007.jpg');"></div>
     <div class="parallax-overlay"></div>
@@ -510,6 +538,7 @@
       <p class="section-eyebrow fade-up" data-en="Our Work" data-es="Nuestro Trabajo">Our Work</p>
       <h2 class="section-title fade-up delay-1" data-en="Results That Speak" data-es="Resultados que Hablan">Results That<br><em>Speak</em></h2>
     </div>
+    <div class="gal-filters" id="galFilters" role="group" aria-label="Filter photos"></div>
     <div class="gallery-grid reveal">
 <div class="gallery-item" data-caption-en="Chevrolet Corvette — Exterior Shine" data-caption-es="Chevrolet Corvette — Brillo Exterior" onclick="openLightbox(this)">
           <img src="img010.jpg" alt="Chevrolet Corvette Exterior Shine" loading="lazy" />
@@ -767,6 +796,19 @@
     </div>
   </div>
 
+  <section class="faq-section" id="faq">
+    <div class="faq-wrap">
+      <p class="section-eyebrow" style="justify-content:center;" data-en="Good to know" data-es="Bueno saber">Good to know</p>
+      <h2 class="section-title" style="text-align:center;" data-en="Questions People Ask" data-es="Preguntas Frecuentes">Questions <em>People Ask</em></h2>
+      <details><summary data-en="How long does a detail take?" data-es="¿Cuánto tarda un detailing?">How long does a detail take?</summary><p data-en="The Essential takes about 3 hours and the Signature 3.5 to 4 hours. Gloss Recovery runs around 5 to 8 hours and Diamond Shield 7 to 10 hours. Maintenance visits take 1.5 to 2 hours." data-es="El Esencial toma unas 3 horas y el Signature de 3.5 a 4 horas. Gloss Recovery toma entre 5 y 8 horas y Diamond Shield entre 7 y 10 horas. Las visitas de mantenimiento toman de 1.5 a 2 horas.">The Essential takes about 3 hours and the Signature 3.5 to 4 hours. Gloss Recovery runs around 5 to 8 hours and Diamond Shield 7 to 10 hours. Maintenance visits take 1.5 to 2 hours.</p></details>
+      <details><summary data-en="When do I pay?" data-es="¿Cuándo pago?">When do I pay?</summary><p data-en="You pay after the service. Nothing is charged when you book. Maintenance plans are paid through JIM." data-es="Pagas después del servicio. No se cobra nada al reservar. Los planes de mantenimiento se pagan por JIM.">You pay after the service. Nothing is charged when you book. Maintenance plans are paid through JIM.</p></details>
+      <details><summary data-en="Where do you work?" data-es="¿Dónde trabajan?">Where do you work?</summary><p data-en="We come to you anywhere in Miami-Dade and Broward. Enter your ZIP code near the top of the page to check." data-es="Vamos a ti en cualquier parte de Miami-Dade y Broward. Escribe tu código postal cerca del inicio de la página para revisar.">We come to you anywhere in Miami-Dade and Broward. Enter your ZIP code near the top of the page to check.</p></details>
+      <details><summary data-en="What are your hours?" data-es="¿Cuál es su horario?">What are your hours?</summary><p data-en="Monday through Saturday, 7 AM to 7 PM. We are closed Sundays." data-es="De lunes a sábado, de 7 AM a 7 PM. Cerramos los domingos.">Monday through Saturday, 7 AM to 7 PM. We are closed Sundays.</p></details>
+      <details><summary data-en="How do maintenance plans work?" data-es="¿Cómo funcionan los planes de mantenimiento?">How do maintenance plans work?</summary><p data-en="Book a regular detail first. After that visit, we set you up on the plan you choose, and every visit includes a protective wax. Plans are weekly, bi-weekly or monthly." data-es="Primero reserva un detailing regular. Después de esa visita, te inscribimos en el plan que elijas, y cada visita incluye una cera protectora. Los planes son semanales, quincenales o mensuales.">Book a regular detail first. After that visit, we set you up on the plan you choose, and every visit includes a protective wax. Plans are weekly, bi-weekly or monthly.</p></details>
+      <details><summary data-en="Need to change or cancel?" data-es="¿Necesitas cambiar o cancelar?">Need to change or cancel?</summary><p data-en="Call or text us at (305) 927-8595 and we will sort it out." data-es="Llámanos o escríbenos al (305) 927-8595 y lo resolvemos.">Call or text us at (305) 927-8595 and we will sort it out.</p></details>
+    </div>
+  </section>
+
   <!-- CTA -->
   <div class="cta-banner">
     <h2 data-en="Ready for a Flawless Finish?" data-es="¿Listo para un Acabado Perfecto?">Ready for a <em>Flawless</em> Finish?</h2>
@@ -808,6 +850,7 @@
         heroTitle.innerHTML = `<span id="tw-line1">${line1}</span><br><em id="tw-line2">${line2}</em>`;
       }
       if (window.JMBooking) JMBooking.onLang();
+      if (window.JMExtras) JMExtras.onLang();
     }
 
     function toggleLang() {
@@ -1061,5 +1104,6 @@
     })();
   </script>
   <script src="booking.js" defer></script>
+  <script src="extras.js" defer></script>
 </body>
 </html>
