@@ -1557,3 +1557,11 @@ body.bk-lock { overflow:hidden; }
 .ad-go{padding:.8rem 1rem;font-size:.72rem}
 .addon-total-amount{font-size:1.6rem}
 }
+.addons-section{background:linear-gradient(rgba(8,11,16,.5),rgba(8,11,16,.62)),url('img007.jpg') center/cover}
+.addon-item{background:rgba(17,21,27,.8)}
+.addon-item:hover{background:rgba(17,21,27,.88)}
+.addon-item.selected{background:rgba(16,34,54,.9)!important}
+.addon-total-bar,.addon-total-bar.visible{background:rgba(8,12,18,.92)}
+@media(min-width:901px){.addons-section{background-attachment:fixed,fixed}}
+.ad-sub{color:#e3ebf6;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.reviews-section .section-eyebrow{color:#5fb4ff;font-weight:700;text-shadow:0 0 12px rgba(0,0,0,.95)}
