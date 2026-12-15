@@ -1411,3 +1411,6 @@ body.bk-lock { overflow:hidden; }
 }
 .fd-q, .fd-result { font-family: var(--font-display); }
 .fd-q { font-size: 2rem; }
+
+@media (min-width: 901px) { .bk-fab { display: none !important; } }
+.bk-fab { text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; }

@@ -251,10 +251,12 @@
   function renderFab() {
     var fab = $('#bkFab'); if (!fab) return;
     var n = state.cart.length;
-    fab.hidden = !n || fab.classList.contains('away');
+    fab.hidden = fab.classList.contains('away');
     fab.textContent = '';
-    fab.appendChild(el('span', 'bk-fab-count', String(n)));
-    fab.appendChild(el('span', null, t('Your booking', 'Tu reserva') + ' · ' + money(totals().total)));
+    if (n) {
+      fab.appendChild(el('span', 'bk-fab-count', String(n)));
+      fab.appendChild(el('span', null, t('Your booking', 'Tu reserva') + ' · ' + money(totals().total)));
+    } else fab.appendChild(el('span', null, t('Book Now', 'Reservar')));
   }
 
   // ───── picker modal ─────
