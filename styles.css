@@ -1457,3 +1457,30 @@ body.bk-lock { overflow:hidden; }
 .pk-section .maint-teaser p{margin-bottom:.9rem}
 .pk-btn.ghost{margin-top:0;width:100%}
 }
+
+/* ===== Package cards: text box over photo ===== */
+.pk-card{position:relative;border:0;background:#000;overflow:hidden}
+.pk-photo{aspect-ratio:4/5}
+.pk-info{position:absolute;left:16px;right:16px;bottom:16px;max-height:calc(100% - 32px);overflow:auto;background:rgba(11,14,19,.9);border-top:3px solid var(--blue);padding:1.2rem 1.3rem 1.3rem}
+.pk-info h3{font-size:1.7rem}
+.pk-meta{display:flex;justify-content:space-between;align-items:baseline;color:var(--gray);font-size:.82rem;margin:.3rem 0 .6rem}
+.pk-meta b{color:#fff;font-family:var(--font-display);font-weight:700;font-size:1.9rem;letter-spacing:.02em;line-height:1;margin-left:.2rem}
+.pk-desc{font-size:.88rem;margin:0 0 .8rem}
+.pk-det{margin-bottom:.2rem}
+.pk-det summary{cursor:pointer;color:var(--blue-light);font-weight:600;font-size:.82rem;list-style:none;padding:.2rem 0}
+.pk-det summary::-webkit-details-marker{display:none}
+.pk-det summary::after{content:" +"}
+.pk-det[open] summary::after{content:" \2212"}
+.pk-det .pk-list{margin:.6rem 0 .8rem;font-size:.82rem}
+.pk-det .pk-prices{margin-top:0}
+.pk-btn{margin-top:.9rem;padding:.85rem 1rem}
+@media(max-width:820px){
+.pk-photo{aspect-ratio:3/4}
+.pk-info{left:8px;right:8px;bottom:8px;padding:.7rem .9rem .8rem;border-top-width:2px}
+.pk-info h3{font-size:1.3rem}
+.pk-meta{margin:.15rem 0 .35rem;font-size:.75rem}
+.pk-meta b{font-size:1.5rem}
+.pk-desc{display:none}
+.pk-det summary{font-size:.75rem;padding:.1rem 0}
+.pk-btn{margin-top:.5rem;padding:.65rem .8rem;font-size:.75rem}
+}
