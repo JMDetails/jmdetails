@@ -1613,3 +1613,53 @@ body.bk-lock { overflow:hidden; }
 #maintenance .mp-benefit p{color:#a9b6c8}
 .pk-sub-head{margin:3.2rem 0 1.4rem}
 .pk-sub-head h3{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:.02em}
+
+/* booking: guided steps */
+.bk-head .next-open{margin-top:1.2rem}
+.bk-main{gap:1.6rem}
+.bk-n{display:none}
+.bk-step[hidden]{display:none}
+.bk-step{background:var(--dark3);border:1px solid rgba(30,144,255,.18);padding:1.8rem}
+.bk-prog{display:flex;gap:.5rem}
+.bk-prog-i{flex:1;background:none;border:0;border-bottom:3px solid rgba(240,244,255,.12);color:var(--gray);font:600 .72rem var(--font-body);letter-spacing:.14em;text-transform:uppercase;padding:.2rem 0 .8rem;cursor:pointer}
+.bk-prog-i.on{color:#fff;border-color:var(--blue)}
+.bk-prog-i.done{color:var(--blue-light);border-color:var(--blue-light)}
+.bk-prog-i:disabled{cursor:default;opacity:.55}
+.bk-sub.first{margin-top:.4rem}
+.bk-size{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.bk-sizeopt{background:#0d141e;border:1px solid rgba(30,144,255,.22);color:var(--gray);font:500 .84rem var(--font-body);padding:.85rem;cursor:pointer;border-radius:4px}
+.bk-sizeopt.on{border-color:var(--blue);color:#fff;background:rgba(30,144,255,.14)}
+.bk-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.bk-tile{display:flex;justify-content:space-between;align-items:center;gap:.8rem;text-align:left;background:#0d141e;border:1px solid rgba(30,144,255,.22);color:var(--white);padding:1rem 1.1rem;cursor:pointer;border-radius:4px;font-family:var(--font-body)}
+.bk-tile:hover{border-color:var(--blue)}
+.bk-tile.on{border-color:var(--blue);background:linear-gradient(180deg,rgba(30,144,255,.16),#0d141e);box-shadow:0 0 22px rgba(30,144,255,.2)}
+.bk-tile-info{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.bk-tile-info strong{font:700 1.15rem 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.bk-tile-info small{font-size:.72rem;color:var(--gray)}
+.bk-tile-price{font:800 1.5rem 'Barlow Condensed',sans-serif;white-space:nowrap}
+.bk-tile.on .bk-tile-price{color:var(--blue-light)}
+.bk-stepnav{margin-top:1.6rem}
+.bk-navrow{display:flex;gap:.7rem}
+.bk-btn{flex:1;background:var(--blue);color:#000;border:0;border-radius:4px;font:700 .78rem var(--font-body);letter-spacing:.14em;text-transform:uppercase;padding:1.05rem;cursor:pointer}
+.bk-btn:hover:not(:disabled){background:var(--blue-light)}
+.bk-btn:disabled{background:#26303c;color:#6b7888;cursor:not-allowed}
+.bk-btn.ghost{flex:0 0 7.5rem;background:transparent;border:1px solid rgba(240,244,255,.22);color:var(--gray)}
+.bk-btn.ghost:hover{border-color:var(--blue);color:#fff;background:transparent}
+.bk-veh-label{font-size:.74rem;color:var(--gray);letter-spacing:.04em;display:block;margin-bottom:.4rem}
+.bk-veh-grid{display:grid;grid-template-columns:5.5rem 1fr 1fr 1fr;gap:.7rem}
+.bk-vehhint{margin-top:.7rem;border:1px solid var(--blue);background:rgba(30,144,255,.1);padding:.9rem 1rem;font-size:.82rem;line-height:1.6;display:flex;flex-direction:column;gap:.6rem;align-items:flex-start}
+.bk-vehhint[hidden]{display:none}
+.bk-trust{margin-top:1.1rem;font-size:.74rem;color:var(--gray);line-height:1.9;text-align:center}
+.bk-stars{color:#ffc933;letter-spacing:.12em}
+.bk-bar{display:none}
+@media(max-width:900px){
+  .bk-step{padding:1.3rem}.bk-tiles{grid-template-columns:1fr}.bk-veh-grid{grid-template-columns:1fr 1fr}.bk-size{grid-template-columns:1fr}
+  .bk-btn.ghost{flex-basis:5.5rem}
+  .bk-bar{position:fixed;left:0;right:0;bottom:0;z-index:950;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:#0a0f17;border-top:1px solid var(--blue);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px))}
+  .bk-bar[hidden]{display:none}
+  .bk-bar-info{display:flex;flex-direction:column}.bk-bar-info small{font-size:.68rem;color:var(--gray)}.bk-bar-info b{font:800 1.6rem 'Barlow Condensed',sans-serif}
+  .bk-bar-go{background:var(--blue);color:#000;border:0;border-radius:4px;font:700 .75rem var(--font-body);letter-spacing:.12em;text-transform:uppercase;padding:.95rem 1.4rem;cursor:pointer}
+  .bk-bar-go:disabled{background:#26303c;color:#6b7888}
+  .bk-section{padding-bottom:7rem}
+}
+.bk-wrap{width:100%}.bk-grid{width:100%}.bk-main{min-width:0}

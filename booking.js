@@ -4,7 +4,7 @@
   var CART_KEY = 'jmCart';
   var cat = null, items = {}, state = {
     cart: [], month: null, avail: null, availKey: '', loading: false, error: '',
-    date: '', time: '', pay: 'later', submitting: false
+    date: '', time: '', pay: 'later', submitting: false, step: 1, size: 'small'
   };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -32,6 +32,7 @@
       var mains = state.cart.filter(function (id) { return items[id].type === 'main'; });
       if (mains.length > 1) state.cart = state.cart.filter(function (id) { return items[id].type !== 'main' || id === mains[mains.length - 1]; });
     } catch (e) { state.cart = []; }
+    var mm = mainItem(); if (mm && mm.size) state.size = mm.size;
   }
   function mainItem() { for (var i = 0; i < state.cart.length; i++) if (items[state.cart[i]].type === 'main') return items[state.cart[i]]; return null; }
   function totals() {
@@ -42,6 +43,7 @@
   function setMain(id) {
     state.cart = state.cart.filter(function (x) { return items[x].type !== 'main'; });
     state.cart.unshift(id);
+    if (items[id].size) state.size = items[id].size;
     cartChanged();
   }
   function addonCard(id) { return document.querySelector('.addon-item[data-addon="' + id + '"]'); }
@@ -90,49 +92,78 @@
   }
 
   // ───── rendering ─────
-  function render() { renderCart(); renderCalendar(); renderSummary(); renderFab(); updateTextUs(); }
+  function render() { renderCart(); renderCalendar(); applySteps(); renderSummary(); renderFab(); updateTextUs(); }
   function updateTextUs() {
     var a = document.getElementById('textUs'); if (!a || !cat) return;
     var msg = state.cart.length ? "Hi JM Details, I'm interested in: " + state.cart.map(function (id) { return items[id].name.en; }).join(', ') + '.' : "Hi JM Details, I'd like to book a detail.";
     a.href = 'sms:' + cat.owner.phone + '?&body=' + encodeURIComponent(msg);
   }
 
-  function renderCart() {
-    var box = $('#bkCart'); if (!box) return;
-    box.textContent = '';
-    if (!state.cart.length) {
-      box.appendChild(el('p', 'bk-empty', t('Nothing selected yet. Choose a service below.', 'Aún no has elegido nada. Elige un servicio abajo.')));
-    } else {
-      state.cart.forEach(function (id) {
-        var it = items[id], row = el('div', 'bk-line');
-        var info = el('div', 'bk-line-info');
-        info.appendChild(el('div', 'bk-line-name', it.name[lang()]));
-        if (it.option) info.appendChild(el('div', 'bk-line-opt', it.option[lang()]));
-        row.appendChild(info);
-        row.appendChild(el('div', 'bk-line-price', money(it.price)));
-        var rm = el('button', 'bk-remove', '×'); rm.type = 'button';
-        rm.setAttribute('aria-label', t('Remove', 'Quitar') + ' ' + it.name[lang()]);
-        rm.addEventListener('click', function () { removeItem(id); });
-        row.appendChild(rm);
-        box.appendChild(row);
-      });
-    }
-    // service chooser
-    var add = $('#bkChoose'); add.textContent = '';
-    var groups = [['essential', 'The Essential Detail', 'El Detailing Esencial'], ['signature', 'The Signature Detail', 'El Detailing Signature'],
-      ['interior', 'Interior Only', 'Solo Interior'], ['exterior', 'Exterior Only', 'Solo Exterior'],
-      ['gloss', 'Gloss Recovery', 'Recuperación de Brillo'], ['diamond', 'Diamond Shield', 'Diamond Shield']];
+  // ───── step 1: size, service tiles, extras ─────
+  var TILES = [
+    ['essential', ['The Essential Detail', 'El Detailing Esencial'], ['About 3 hours', 'Unas 3 horas']],
+    ['signature', ['The Signature Detail', 'El Detailing Signature'], ['3.5 to 4 hours', '3.5 a 4 horas']],
+    ['interior', ['Interior Only', 'Solo Interior'], ['1 to 1.5 hours', '1 a 1.5 horas']],
+    ['exterior', ['Exterior Only', 'Solo Exterior'], ['40 mins to 1 hour', '40 min a 1 hora']],
+    ['gloss', ['Gloss Recovery', 'Recuperación de Brillo'], ['5 to 8 hours', '5 a 8 horas']],
+    ['diamond', ['Diamond Shield', 'Diamond Shield'], ['7 to 10 hours', '7 a 10 horas']]
+  ];
+  function itemId(g, size, lvl) { return (g === 'gloss' || g === 'diamond') ? g + (lvl || 1) + '-' + size : g + '-' + size; }
+  function levelOf(it) { var m = /^(gloss|diamond)(\d)-/.exec(it.id); return m ? +m[2] : 1; }
+  function swapMain(id, keepSlot) {
+    var before = totals().minutes;
+    state.cart = state.cart.filter(function (x) { return items[x].type !== 'main'; });
+    state.cart.unshift(id);
+    if (items[id].size) state.size = items[id].size;
+    if (keepSlot && totals().minutes === before) { save(); render(); syncAddonCards(); return; }
+    cartChanged();
+  }
+  function setSize(sz) {
+    state.size = sz;
     var m = mainItem();
-    add.appendChild(el('p', 'bk-sub', m ? t('Change service', 'Cambiar servicio') : t('Choose a service', 'Elige un servicio')));
-    var chips = el('div', 'bk-chips');
-    groups.forEach(function (g) {
-      var b = el('button', 'bk-chip' + (m && (m.group === g[0] || (g[0] === 'maint' && m.group === 'maintenance')) ? ' on' : ''), t(g[1], g[2]));
-      b.type = 'button';
-      b.addEventListener('click', function () { openPicker(g[0]); });
-      chips.appendChild(b);
+    if (m) { var id = itemId(m.group, sz, levelOf(m)); if (items[id]) { swapMain(id, true); return; } }
+    render();
+  }
+  function renderCart() {
+    var box = $('#bkCart'); if (box) box.textContent = '';
+    var add = $('#bkChoose'); if (!add) return; add.textContent = '';
+    var m = mainItem();
+    add.appendChild(el('p', 'bk-sub first', t('Vehicle size', 'Tamaño del vehículo')));
+    var sizes = el('div', 'bk-size');
+    [['small', t('Sedan / Coupe / Small SUV', 'Sedán / Coupé / SUV Pequeño')], ['large', t('Large SUV / Truck', 'SUV Grande / Camioneta')]].forEach(function (o) {
+      var b = el('button', 'bk-sizeopt' + (state.size === o[0] ? ' on' : ''), o[1]); b.type = 'button';
+      b.setAttribute('aria-pressed', state.size === o[0] ? 'true' : 'false');
+      b.addEventListener('click', function () { setSize(o[0]); });
+      sizes.appendChild(b);
     });
-    add.appendChild(chips);
-    // add-ons
+    add.appendChild(sizes);
+    add.appendChild(el('p', 'bk-sub', t('Choose a service', 'Elige un servicio')));
+    var grid = el('div', 'bk-tiles');
+    TILES.forEach(function (tl) {
+      var it = items[itemId(tl[0], state.size, 1)]; if (!it) return;
+      var on = !!(m && m.group === tl[0]);
+      var b = el('button', 'bk-tile' + (on ? ' on' : '')); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var left = el('span', 'bk-tile-info');
+      left.appendChild(el('strong', null, t(tl[1][0], tl[1][1])));
+      left.appendChild(el('small', null, t(tl[2][0], tl[2][1])));
+      b.appendChild(left);
+      var multi = tl[0] === 'gloss' || tl[0] === 'diamond';
+      b.appendChild(el('span', 'bk-tile-price', (multi ? t('from ', 'desde ') : '') + money(on && multi ? items[itemId(tl[0], state.size, levelOf(m))].price : it.price)));
+      b.addEventListener('click', function () { swapMain(itemId(tl[0], state.size, on ? levelOf(m) : 1), false); });
+      grid.appendChild(b);
+    });
+    add.appendChild(grid);
+    if (m && (m.group === 'gloss' || m.group === 'diamond')) {
+      add.appendChild(el('p', 'bk-sub', t('Correction level', 'Nivel de corrección')));
+      var lv = el('div', 'bk-chips');
+      [1, 2].forEach(function (n) {
+        var it = items[itemId(m.group, state.size, n)]; if (!it) return;
+        var b = el('button', 'bk-chip' + (levelOf(m) === n ? ' on' : ''), (n === 1 ? t('1-Step', '1 Paso') : t('2-Step', '2 Pasos')) + ' · ' + money(it.price)); b.type = 'button';
+        b.addEventListener('click', function () { swapMain(it.id, false); });
+        lv.appendChild(b);
+      });
+      add.appendChild(lv);
+    }
     var ao = $('#bkAddons'); ao.textContent = '';
     ao.appendChild(el('p', 'bk-sub', t('Add extras', 'Agregar extras')));
     var chips2 = el('div', 'bk-chips');
@@ -144,6 +175,88 @@
       chips2.appendChild(b);
     });
     ao.appendChild(chips2);
+  }
+
+  // ───── guided steps ─────
+  function canGo(n) { return n === 1 || (n === 2 && !!mainItem()) || (n === 3 && !!mainItem() && !!state.date && !!state.time); }
+  function applySteps() {
+    while (state.step > 1 && !canGo(state.step)) state.step--;
+    $$('#bkMain .bk-step').forEach(function (s, i) { s.hidden = (i + 1 !== state.step); });
+  }
+  function goStep(n) {
+    if (!canGo(n)) return;
+    state.step = n; render();
+    var p = $('#bkProg'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function renderProgress() {
+    var box = $('#bkProg'); if (!box) return; box.textContent = '';
+    [t('Service', 'Servicio'), t('Day and time', 'Fecha y hora'), t('Your details', 'Tus datos')].forEach(function (name, i) {
+      var n = i + 1, cls = 'bk-prog-i' + (n === state.step ? ' on' : n < state.step ? ' done' : '');
+      var b = el('button', cls, (n < state.step ? '✓ ' : n + ' ') + name); b.type = 'button'; b.disabled = !canGo(n);
+      if (n === state.step) b.setAttribute('aria-current', 'step');
+      b.addEventListener('click', function () { goStep(n); });
+      box.appendChild(b);
+    });
+  }
+  function confirmLabel() {
+    var m = mainItem(), plan = m && m.group === 'maintenance';
+    var stripeOn = cat.payment && cat.payment.stripeEnabled === true && state.stripeLive === true && !plan;
+    if (state.submitting) return t('Booking…', 'Reservando…');
+    return stripeOn && state.pay === 'now' ? t('Book and pay ', 'Reservar y pagar ') + money(totals().total) : t('Confirm booking', 'Confirmar reserva');
+  }
+  function ready() { return !!(mainItem() && state.date && state.time && formOk() && !state.submitting); }
+  function primaryAction() {
+    if (state.step === 1) goStep(2); else if (state.step === 2) goStep(3); else if (ready()) submit();
+  }
+  function renderNav() {
+    var s = state.step, m = mainItem();
+    $$('.bk-stepnav').forEach(function (n) { n.textContent = ''; });
+    var box = $('#bkNav' + s); if (!box) return;
+    var row = el('div', 'bk-navrow');
+    if (s > 1) { var back = el('button', 'bk-btn ghost', t('Back', 'Atrás')); back.type = 'button'; back.addEventListener('click', function () { goStep(s - 1); }); row.appendChild(back); }
+    var label = s === 1 ? t('Next: pick a day and time', 'Siguiente: fecha y hora') : s === 2 ? t('Next: your details', 'Siguiente: tus datos') : confirmLabel();
+    var ok = s === 1 ? !!m : s === 2 ? !!(state.date && state.time) : ready();
+    var go = el('button', 'bk-btn', label); go.type = 'button'; go.disabled = !ok; go.addEventListener('click', primaryAction);
+    row.appendChild(go); box.appendChild(row);
+    if (s === 3 && !ok && !state.submitting) box.appendChild(el('p', 'bk-sum-hint', t('Complete your details to book', 'Completa tus datos para reservar')));
+    var msg = el('p', 'bk-sum-msg'); msg.id = 'bkMsg'; msg.setAttribute('role', 'alert'); box.appendChild(msg);
+  }
+  function renderBar() {
+    var bar = $('#bkBar'); if (!bar) return;
+    var n = state.cart.length, inView = $('#bkFab') && $('#bkFab').classList.contains('away'), main = $('#bkMain');
+    bar.hidden = !(n && inView && main && !main.hidden);
+    if (bar.hidden) return;
+    bar.textContent = '';
+    var tt = totals(), left = el('div', 'bk-bar-info');
+    left.appendChild(el('small', null, state.date && state.time ? fmtDate(state.date, { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' + fmt12(state.time) : t('Your total', 'Tu total')));
+    left.appendChild(el('b', null, money(tt.total)));
+    bar.appendChild(left);
+    var ok = state.step === 1 ? !!mainItem() : state.step === 2 ? !!(state.date && state.time) : ready();
+    var go = el('button', 'bk-bar-go', state.step === 3 ? confirmLabel() : t('Continue', 'Continuar')); go.type = 'button'; go.disabled = !ok;
+    go.addEventListener('click', primaryAction); bar.appendChild(go);
+  }
+  // vehicle: year / make / model / color -> hidden "vehicle" field, plus a size hint
+  var LARGE = /\b(silverado|sierra|f-?150|f-?250|f-?350|ram|tundra|tacoma|ranger|colorado|canyon|frontier|titan|ridgeline|maverick|gladiator|cybertruck|tahoe|suburban|yukon|escalade|expedition|navigator|sequoia|armada|wagoneer|hummer|truck|pickup)\b/i;
+  function syncVehicle() {
+    var f = $('#bkForm'); if (!f) return;
+    var v = function (n) { return (f.elements[n].value || '').trim(); };
+    f.elements.vehicle.value = (v('vmake') && v('vmodel')) ? [v('vyear'), v('vmake'), v('vmodel'), v('vcolor')].filter(Boolean).join(' ') : '';
+    renderVehHint();
+  }
+  function renderVehHint() {
+    var h = $('#bkVehHint'), f = $('#bkForm'); if (!h || !f) return;
+    var m = mainItem(), txt = (f.elements.vmake.value + ' ' + f.elements.vmodel.value);
+    var show = m && state.size === 'small' && LARGE.test(txt) && items[itemId(m.group, 'large', levelOf(m))];
+    h.hidden = !show; h.textContent = '';
+    if (!show) return;
+    var extra = items[itemId(m.group, 'large', levelOf(m))].price - m.price;
+    h.appendChild(el('span', null, t('That looks like a large SUV or truck. It is priced as Large SUV / Truck (+' + money(extra) + ' for this service).', 'Parece una SUV grande o camioneta. Se cobra como SUV Grande / Camioneta (+' + money(extra) + ' por este servicio).')));
+    var b = el('button', 'bk-chip', t('Switch to Large SUV / Truck', 'Cambiar a SUV Grande / Camioneta')); b.type = 'button';
+    b.addEventListener('click', function () {
+      setSize('large');
+      if (!(state.date && state.time)) { state.step = 2; render(); toast(t('Size updated. Please pick your time again.', 'Tamaño actualizado. Elige tu horario otra vez.')); }
+    });
+    h.appendChild(b);
   }
 
   function monthLabel() { return fmtDate(state.month + '-01', { month: 'long', year: 'numeric' }); }
@@ -223,7 +336,8 @@
     var m = mainItem(), tt = totals();
     if (!state.cart.length) box.appendChild(el('p', 'bk-empty', t('Nothing selected yet.', 'Aún no has elegido nada.')));
     state.cart.forEach(function (id) {
-      var r = el('div', 'bk-sum-row'); r.appendChild(el('span', null, items[id].name[lang()])); r.appendChild(el('span', null, money(items[id].price))); box.appendChild(r);
+      var r = el('div', 'bk-sum-row'); var nm = items[id].name[lang()] + (items[id].option && items[id].type === 'main' ? ' · ' + items[id].option[lang()] : '');
+      r.appendChild(el('span', null, nm)); r.appendChild(el('span', null, money(items[id].price))); box.appendChild(r);
     });
     if (state.cart.length) {
       var tr = el('div', 'bk-sum-row total'); tr.appendChild(el('span', null, t('Total', 'Total'))); tr.appendChild(el('span', null, money(tt.total))); box.appendChild(tr);
@@ -246,18 +360,12 @@
       });
       box.appendChild(pg);
     } else box.appendChild(el('p', 'bk-sum-pay', t('No payment now. You pay after the service.', 'No pagas ahora. Pagas después del servicio.')));
-    var payNow = stripeOn && state.pay === 'now';
-    var btn = el('button', 'bk-confirm', state.submitting ? t('Booking…', 'Reservando…') : payNow ? t('Book and pay ', 'Reservar y pagar ') + money(tt.total) : t('Confirm booking', 'Confirmar reserva'));
-    btn.type = 'button';
-    var ready = m && state.date && state.time && formOk() && !state.submitting;
-    btn.disabled = !ready;
-    btn.addEventListener('click', submit);
-    box.appendChild(btn);
-    if (m && !ready && !state.submitting) {
-      var need = !(state.date && state.time) ? t('Pick a date and time', 'Elige fecha y hora') : t('Complete your details', 'Completa tus datos');
-      box.appendChild(el('p', 'bk-sum-hint', need));
-    }
-    var msg = el('p', 'bk-sum-msg'); msg.id = 'bkMsg'; msg.setAttribute('role', 'alert'); box.appendChild(msg);
+    var trust = el('p', 'bk-trust');
+    trust.appendChild(el('span', 'bk-stars', '★★★★★')); trust.appendChild(document.createTextNode(' ' + t('5.0 rated · 350+ cars detailed', '5.0 de calificación · 350+ autos detallados')));
+    trust.appendChild(document.createElement('br')); trust.appendChild(document.createTextNode(t('We come to you in Miami-Dade and Broward', 'Vamos a ti en Miami-Dade y Broward')));
+    if (cat.smsEnabled) { trust.appendChild(document.createElement('br')); trust.appendChild(document.createTextNode(t('Text confirmation right after you book', 'Confirmación por mensaje al reservar'))); }
+    box.appendChild(trust);
+    renderProgress(); renderNav(); renderBar(); renderVehHint();
   }
 
   function renderFab() {
@@ -269,6 +377,7 @@
       fab.appendChild(el('span', 'bk-fab-count', String(n)));
       fab.appendChild(el('span', null, t('Your booking', 'Tu reserva') + ' · ' + money(totals().total)));
     } else fab.appendChild(el('span', null, t('Book Now', 'Reservar')));
+    renderBar();
   }
 
   // ───── picker modal ─────
@@ -389,7 +498,7 @@
     } else d.appendChild(el('p', 'bk-done-pay', t('No payment needed now. You pay after the service.', 'No necesitas pagar ahora. Pagas después del servicio.')));
     d.appendChild(el('p', 'bk-done-note', b.sms && b.sms.client ? t('A confirmation text is on its way to your phone.', 'Te enviamos un mensaje de confirmación a tu teléfono.') : t('Questions or changes? Call or text ' + cat.owner.displayPhone + '.', '¿Preguntas o cambios? Llama o envía un mensaje al ' + cat.owner.displayPhone + '.')));
     var again = el('button', 'bk-chip', t('Book another detail', 'Reservar otro detailing')); again.type = 'button';
-    again.addEventListener('click', function () { d.hidden = true; main.hidden = false; $('#bkSummary').hidden = false; state.date = ''; state.time = ''; state.availKey = ''; render(); });
+    again.addEventListener('click', function () { d.hidden = true; main.hidden = false; $('#bkSummary').hidden = false; state.date = ''; state.time = ''; state.availKey = ''; state.step = 1; render(); });
     d.appendChild(again);
     d.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -430,7 +539,10 @@
       load();
       var f = $('#bkForm');
       if (!cat.smsEnabled) { var cl = $('.bk-consent', f); if (cl) cl.hidden = true; }
-      f.addEventListener('input', renderSummary);
+      var prog = el('div', 'bk-prog'); prog.id = 'bkProg'; host.insertBefore(prog, host.firstChild);
+      $$('#bkMain .bk-step').forEach(function (s, i) { var nv = el('div', 'bk-stepnav'); nv.id = 'bkNav' + (i + 1); s.appendChild(nv); });
+      var bar = el('div', 'bk-bar'); bar.id = 'bkBar'; bar.hidden = true; document.body.appendChild(bar);
+      f.addEventListener('input', function () { syncVehicle(); renderSummary(); });
       f.elements.phone.addEventListener('input', function (e) {
         var d = e.target.value.replace(/\D/g, '').replace(/^1(?=\d{10})/, '').slice(0, 10), o = d;
         if (d.length > 6) o = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6); else if (d.length > 3) o = '(' + d.slice(0, 3) + ') ' + d.slice(3);
@@ -457,7 +569,7 @@
     d.appendChild(el('h3', null, ok ? t('Payment received. You’re booked.', 'Pago recibido. Reserva confirmada.') : t('Your time is saved, payment not finished.', 'Tu horario está reservado, el pago no se completó.')));
     d.appendChild(el('p', 'bk-done-pay', ok ? t('Thank you. We’ll see you at your appointment.', 'Gracias. Nos vemos en tu cita.') : t('No problem, you can pay after the service. Questions? Call or text ' + cat.owner.displayPhone + '.', 'No hay problema, puedes pagar después del servicio. ¿Preguntas? Llama o envía un mensaje al ' + cat.owner.displayPhone + '.')));
     var again = el('button', 'bk-chip', t('Book another detail', 'Reservar otro detailing')); again.type = 'button';
-    again.addEventListener('click', function () { d.hidden = true; main.hidden = false; $('#bkSummary').hidden = false; render(); });
+    again.addEventListener('click', function () { d.hidden = true; main.hidden = false; $('#bkSummary').hidden = false; state.step = 1; render(); });
     d.appendChild(again);
     try { history.replaceState(null, '', location.pathname + '#booking'); } catch (e) {}
   }

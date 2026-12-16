@@ -621,7 +621,8 @@
       <div class="reveal bk-head">
         <p class="section-eyebrow" style="justify-content:center;" data-en="Book Online" data-es="Reservar en Línea">Book Online</p>
         <h2 class="section-title" style="font-size:clamp(2rem,4vw,3.2rem);" data-en="Schedule Your Detail" data-es="Programa Tu Detailing">Schedule Your <em>Detail</em></h2>
-        <p class="bk-intro" data-en="Choose your service, pick a time, and we’ll come to you anywhere in Miami-Dade or Broward. You pay after the service." data-es="Elige tu servicio, escoge un horario y vamos a donde estés en Miami-Dade o Broward. Pagas después del servicio.">Choose your service, pick a time, and we’ll come to you anywhere in Miami-Dade or Broward. You pay after the service.</p>
+        <p class="bk-intro" data-en="Choose your service, pick a time, and we’ll come to you anywhere in Miami-Dade or Broward. Pay after the service or online." data-es="Elige tu servicio, escoge un horario y vamos a donde estés en Miami-Dade o Broward. Paga después del servicio o en línea.">Choose your service, pick a time, and we’ll come to you anywhere in Miami-Dade or Broward. Pay after the service or online.</p>
+        <div class="next-open" id="nextOpen2" hidden></div>
       </div>
       <div class="bk-grid">
         <div class="bk-main" id="bkMain">
@@ -642,7 +643,18 @@
               <label><span data-en="Full name" data-es="Nombre completo">Full name</span><input name="name" autocomplete="name" maxlength="80" required></label>
               <label><span data-en="Mobile phone" data-es="Teléfono móvil">Mobile phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" data-ph-en="(305) 555-0123" data-ph-es="(305) 555-0123" required></label>
               <label class="wide"><span data-en="Service address" data-es="Dirección del servicio">Service address</span><input name="address" autocomplete="street-address" maxlength="200" data-ph-en="Street, city, ZIP" data-ph-es="Calle, ciudad, código postal" required></label>
-              <label class="wide"><span data-en="Vehicle" data-es="Vehículo">Vehicle</span><input name="vehicle" maxlength="100" required data-ph-en="Year, make, model, color" data-ph-es="Año, marca, modelo, color"></label>
+              <div class="wide bk-veh">
+                <span class="bk-veh-label" data-en="Vehicle" data-es="Vehículo">Vehicle</span>
+                <div class="bk-veh-grid">
+                  <label><span data-en="Year" data-es="Año">Year</span><input name="vyear" inputmode="numeric" maxlength="4" autocomplete="off" data-ph-en="2023" data-ph-es="2023"></label>
+                  <label><span data-en="Make" data-es="Marca">Make</span><input name="vmake" list="bkMakes" maxlength="30" autocomplete="off" data-ph-en="Chevrolet" data-ph-es="Chevrolet"></label>
+                  <label><span data-en="Model" data-es="Modelo">Model</span><input name="vmodel" maxlength="40" autocomplete="off" data-ph-en="Silverado" data-ph-es="Silverado"></label>
+                  <label><span data-en="Color" data-es="Color">Color</span><input name="vcolor" maxlength="20" autocomplete="off" data-ph-en="Black" data-ph-es="Negro"></label>
+                </div>
+                <input type="hidden" name="vehicle">
+                <div class="bk-vehhint" id="bkVehHint" hidden></div>
+                <datalist id="bkMakes"><option value="Acura"><option value="Audi"><option value="BMW"><option value="Buick"><option value="Cadillac"><option value="Chevrolet"><option value="Chrysler"><option value="Dodge"><option value="Ford"><option value="GMC"><option value="Honda"><option value="Hyundai"><option value="Infiniti"><option value="Jeep"><option value="Kia"><option value="Lamborghini"><option value="Land Rover"><option value="Lexus"><option value="Lincoln"><option value="Maserati"><option value="Mazda"><option value="Mercedes-Benz"><option value="Nissan"><option value="Porsche"><option value="Ram"><option value="Rolls-Royce"><option value="Subaru"><option value="Tesla"><option value="Toyota"><option value="Volkswagen"><option value="Volvo"></datalist>
+              </div>
               <label class="wide"><span data-en="Notes (optional)" data-es="Notas (opcional)">Notes (optional)</span><textarea name="notes" rows="3" maxlength="500" data-ph-en="Gate code, parking, anything we should know" data-ph-es="Código de acceso, estacionamiento, lo que debamos saber"></textarea></label>
               <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="bk-hp">
               <label class="bk-consent wide"><input type="checkbox" name="consent"><span data-en="I agree to receive text messages from JM Details about this booking. Message and data rates may apply. Reply STOP to opt out." data-es="Acepto recibir mensajes de texto de JM Details sobre esta reserva. Pueden aplicar tarifas de mensajes y datos. Responde STOP para cancelar.">I agree to receive text messages from JM Details about this booking. Message and data rates may apply. Reply STOP to opt out.</span></label>

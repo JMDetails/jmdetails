@@ -75,12 +75,15 @@
     ask(m, true);
   }
   function drawNext() {
-    var c = $('#nextOpen'); if (!c || !next) return;
+    if (!next) return;
     var d = new Intl.DateTimeFormat(lang() === 'es' ? 'es-US' : 'en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(next.d + 'T12:00:00Z'));
-    c.textContent = '';
-    c.appendChild(el('span', 'dot'));
-    c.appendChild(el('span', null, t('Next opening: ', 'Próximo horario: ') + d + ' · ' + fmt12(next.t)));
-    c.hidden = false;
+    ['#nextOpen', '#nextOpen2'].forEach(function (q) {
+      var c = $(q); if (!c) return;
+      c.textContent = '';
+      c.appendChild(el('span', 'dot'));
+      c.appendChild(el('span', null, t('Next opening: ', 'Próximo horario: ') + d + ' · ' + fmt12(next.t)));
+      c.hidden = false;
+    });
   }
 
   // ───── ZIP check ─────
