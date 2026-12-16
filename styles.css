@@ -1611,3 +1611,5 @@ body.bk-lock { overflow:hidden; }
 #maintenance .mp-lead{color:#d3dcea;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 #maintenance .mp-benefit{background:rgba(14,20,32,.88)}
 #maintenance .mp-benefit p{color:#a9b6c8}
+.pk-sub-head{margin:3.2rem 0 1.4rem}
+.pk-sub-head h3{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:.02em}

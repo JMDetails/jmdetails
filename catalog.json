@@ -104,6 +104,70 @@
       }
     },
     {
+      "id": "interior-small",
+      "type": "main",
+      "group": "interior",
+      "size": "small",
+      "price": 65,
+      "minutes": 90,
+      "name": {
+        "en": "Interior Only",
+        "es": "Solo Interior"
+      },
+      "option": {
+        "en": "Sedan / Coupe / Small SUV",
+        "es": "Sedán / Coupé / SUV Pequeño"
+      }
+    },
+    {
+      "id": "interior-large",
+      "type": "main",
+      "group": "interior",
+      "size": "large",
+      "price": 90,
+      "minutes": 120,
+      "name": {
+        "en": "Interior Only",
+        "es": "Solo Interior"
+      },
+      "option": {
+        "en": "Large SUV / Truck",
+        "es": "SUV Grande / Camioneta"
+      }
+    },
+    {
+      "id": "exterior-small",
+      "type": "main",
+      "group": "exterior",
+      "size": "small",
+      "price": 50,
+      "minutes": 90,
+      "name": {
+        "en": "Exterior Only",
+        "es": "Solo Exterior"
+      },
+      "option": {
+        "en": "Sedan / Coupe / Small SUV",
+        "es": "Sedán / Coupé / SUV Pequeño"
+      }
+    },
+    {
+      "id": "exterior-large",
+      "type": "main",
+      "group": "exterior",
+      "size": "large",
+      "price": 75,
+      "minutes": 120,
+      "name": {
+        "en": "Exterior Only",
+        "es": "Solo Exterior"
+      },
+      "option": {
+        "en": "Large SUV / Truck",
+        "es": "SUV Grande / Camioneta"
+      }
+    },
+    {
       "id": "gloss1-small",
       "type": "main",
       "group": "gloss",

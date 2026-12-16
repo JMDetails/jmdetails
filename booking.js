@@ -120,6 +120,7 @@
     // service chooser
     var add = $('#bkChoose'); add.textContent = '';
     var groups = [['essential', 'The Essential Detail', 'El Detailing Esencial'], ['signature', 'The Signature Detail', 'El Detailing Signature'],
+      ['interior', 'Interior Only', 'Solo Interior'], ['exterior', 'Exterior Only', 'Solo Exterior'],
       ['gloss', 'Gloss Recovery', 'Recuperación de Brillo'], ['diamond', 'Diamond Shield', 'Diamond Shield']];
     var m = mainItem();
     add.appendChild(el('p', 'bk-sub', m ? t('Change service', 'Cambiar servicio') : t('Choose a service', 'Elige un servicio')));
@@ -287,6 +288,7 @@
   function renderPicker() {
     var box = $('#bkPickerBody'); box.textContent = '';
     var names = { essential: ['The Essential Detail', 'El Detailing Esencial'], signature: ['The Signature Detail', 'El Detailing Signature'],
+      interior: ['Interior Only', 'Solo Interior'], exterior: ['Exterior Only', 'Solo Exterior'],
       gloss: ['The Gloss Recovery Package', 'Paquete de Recuperación de Brillo'], diamond: ['The Diamond Shield Package', 'Paquete Diamond Shield'],
       maint: ['Maintenance Plan', 'Plan de Mantenimiento'] };
     $('#bkPickerTitle').textContent = t(names[pick.g][0], names[pick.g][1]);
