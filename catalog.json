@@ -306,7 +306,7 @@
       }
     }
   ],
-  "smsEnabled": false,
+  "smsEnabled": true,
   "plans": [
     {
       "id": "plan-small-weekly",

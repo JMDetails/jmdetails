@@ -75,7 +75,7 @@ async function createSubscription({ planId, lang, date, time }) {
   p.set('metadata[start_time]', time);
   p.set('subscription_data[metadata][start_date]', date);
   p.set('subscription_data[metadata][start_time]', time);
-  p.set('custom_text[submit][message]', P.describe(plan, date, time, lang === 'es' ? 'es' : 'en') + (es ? '. Primera visita: ' : '. First visit: ') + date);
+  p.set('custom_text[submit][message]', P.describe(plan, date, time, lang === 'es' ? 'es' : 'en') + (es ? '. Primera visita: ' : '. First visit: ') + date + (es ? '. Al pagar aceptas recibir mensajes de texto sobre tu servicio; responde STOP para cancelar.' : '. By paying you agree to receive text messages about your service; reply STOP to opt out.'));
   const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },
