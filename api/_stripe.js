@@ -6,6 +6,8 @@ const L = require('./_lib');
 
 const SITE = process.env.SITE_URL || 'https://jmdetailsmiami.com';
 const enabled = () => !!process.env.STRIPE_SECRET_KEY && L.catalog.payment.stripeEnabled === true;
+// Plans also need the webhook secret: that is how a paid signup gets onto the calendar.
+const plansEnabled = () => enabled() && !!process.env.STRIPE_WEBHOOK_SECRET;
 
 const lineName = (it, lang) => (it.type === 'main' && it.option && it.option[lang] ? `${it.name[lang]} (${it.option[lang]})` : it.name[lang]);
 
@@ -40,8 +42,9 @@ async function createCheckout({ ids, name, dateStr, timeStr, lang, ref }) {
 }
 
 // Maintenance plan: recurring Checkout Session (Stripe Billing). Price comes from catalog.json.
-async function createSubscription({ planId, lang }) {
-  const plan = (L.catalog.plans || []).find(x => x.id === planId);
+async function createSubscription({ planId, lang, date, time }) {
+  const P = require('./_plans');
+  const plan = P.planById(planId);
   if (!plan) throw new Error('plan');
   const es = lang === 'es';
   const p = new URLSearchParams();
@@ -68,6 +71,11 @@ async function createSubscription({ planId, lang }) {
   p.set('subscription_data[metadata][plan]', plan.id);
   p.set('subscription_data[description]', plan.name.en);
   p.set('metadata[plan]', plan.id);
+  p.set('metadata[start_date]', date);
+  p.set('metadata[start_time]', time);
+  p.set('subscription_data[metadata][start_date]', date);
+  p.set('subscription_data[metadata][start_time]', time);
+  p.set('custom_text[submit][message]', P.describe(plan, date, time, lang === 'es' ? 'es' : 'en') + (es ? '. Primera visita: ' : '. First visit: ') + date);
   const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -95,4 +103,4 @@ function readPayToken(tok) {
   try { const d = JSON.parse(Buffer.from(body, 'base64url').toString()); return Array.isArray(d.i) ? d : null; } catch (e) { return null; }
 }
 
-module.exports = { enabled, createCheckout, createSubscription, payLink, readPayToken };
+module.exports = { enabled, plansEnabled, createCheckout, createSubscription, payLink, readPayToken };

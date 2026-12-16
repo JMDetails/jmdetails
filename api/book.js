@@ -59,8 +59,7 @@ module.exports = async (req, res) => {
     const description = [
       `Customer: ${name}`, `Phone: ${digits}`, `Address: ${address}`,
       `Vehicle: ${vehicle}`, '', services, '', `Total: $${cart.total}`,
-      cart.maintenance ? `MAINTENANCE PLAN (${cart.maintenance.freq}) — payment through JIM`
-        : payMode === 'now' ? `PAYMENT: customer chose to pay online now (Stripe). Check Stripe to confirm it was paid; if not, send this link: ${payUrl}`
+      payMode === 'now' ? `PAYMENT: customer chose to pay online now (Stripe). Check Stripe to confirm it was paid; if not, send this link: ${payUrl}`
         : payMode === 'later' ? `PAYMENT: pay after service. Send/open this link for the exact total: ${payUrl}` : 'Payment: after service',
       notes && `\nNotes: ${notes}`, `\nBooked on jmdetailsmiami.com (${lang.toUpperCase()})`
     ].filter(x => x !== '' && x !== false && x !== undefined).join('\n');
@@ -86,14 +85,13 @@ module.exports = async (req, res) => {
   const first = name.split(' ')[0];
   const ownerMsg = `New JM Details booking\n${name} · ${digits}\n${when('en')}\n${address}\n` +
     cart.lines.map(l => lineName(l, 'en')).join(', ') + `\nTotal $${cart.total}` +
-    (cart.maintenance ? ` (maintenance plan: pay via JIM)` : '');
-  const jim = L.catalog.payment.jimUrl;
+    '';
   const clientMsg = lang === 'es'
     ? `JM Details: Hola ${first}, tu cita está confirmada para ${when('es')} en ${address}. Total: $${cart.total}. ` +
-      (cart.maintenance ? `Tu plan de mantenimiento se paga por JIM${jim ? ': ' + jim : ' (te enviaremos el enlace)'}. ` : (checkoutUrl ? 'Pagas en línea al reservar. ' : 'Pagas después del servicio' + (payUrl ? ': ' + payUrl : '') + '. ')) +
+      (checkoutUrl ? 'Pagas en línea al reservar. ' : 'Pagas después del servicio' + (payUrl ? ': ' + payUrl : '') + '. ') +
       `Preguntas: ${L.catalog.owner.displayPhone}. Responde STOP para cancelar mensajes.`
     : `JM Details: Hi ${first}, your appointment is confirmed for ${when('en')} at ${address}. Total: $${cart.total}. ` +
-      (cart.maintenance ? `Your maintenance plan is paid through JIM${jim ? ': ' + jim : " (we'll send you the link)"}. ` : (checkoutUrl ? 'You are paying online at booking. ' : 'You pay after the service' + (payUrl ? ': ' + payUrl : '') + '. ')) +
+      (checkoutUrl ? 'You are paying online at booking. ' : 'You pay after the service' + (payUrl ? ': ' + payUrl : '') + '. ') +
       `Questions? ${L.catalog.owner.displayPhone}. Reply STOP to opt out.`;
   if (L.catalog.smsEnabled) {
     await Promise.all([
@@ -106,7 +104,6 @@ module.exports = async (req, res) => {
     ok: true,
     booking: {
       date: b.date, time: b.time, minutes: cart.minutes, total: cart.total,
-      maintenance: cart.maintenance ? { price: cart.maintenance.price, jimUrl: jim || '' } : null,
       pay: payMode, checkoutUrl, payUrl: payMode === 'later' ? payUrl : '',
       sms
     }

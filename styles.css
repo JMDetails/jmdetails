@@ -1580,3 +1580,9 @@ body.bk-lock { overflow:hidden; }
 .mp-start:disabled { opacity:.6; cursor:default; }
 .mp-start:focus-visible { outline:2px solid var(--blue-light); outline-offset:2px; }
 .mp-banner { background:rgba(30,144,255,.12); border:1px solid var(--blue); border-radius:10px; padding:1rem 1.2rem; margin:0 0 1.6rem; font-size:.9rem; line-height:1.6; color:#fff; text-align:center; }
+
+/* Maintenance plan picker */
+#plPicker .pl-body h3 { font:500 1.7rem var(--font-display); margin-bottom:.4rem; padding-right:2rem; }
+#plPicker .bk-sub { margin:.2rem 0 .8rem; }
+.pl-sum { margin:1rem 0 .2rem; padding:.8rem 1rem; border:1px solid var(--blue); background:rgba(30,144,255,.1); font-weight:600; font-size:.9rem; line-height:1.5; }
+#plPicker .bk-confirm { margin-top:1rem; width:100%; }

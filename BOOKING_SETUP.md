@@ -36,7 +36,7 @@ On your iPhone: Settings → Calendar → Accounts → Add Account → Google, a
 - **To block time off** (a day off, a vacation), create an event on that calendar and set it to **Busy**. All-day events default to "Free", so switch them to Busy.
 - Hours, service lengths, buffer and booking window are in `catalog.json`. Hours are Mon–Sat 7am–7pm, Sunday closed.
 - Prices and service lengths are also in `catalog.json`. The server uses these, not the browser, so customers cannot change a price.
-- Maintenance plans: customers book a regular detail first (mention the plan in notes). The Maintenance section has a "Pay for Your Plan with JIM" button linking to https://pay.jim.com/jmdetails. You set them up on the plan after that first visit.
+- Maintenance plans: customers tap Start plan, pick a day and time, and pay by card (Stripe subscription). See the Stripe plans section below.
 - Two people booking the exact same slot in the same second could both get through. This is rare, and you would see both on your calendar.
 
 ## Stripe (pay now or after service)
@@ -46,3 +46,10 @@ On your iPhone: Settings → Calendar → Accounts → Add Account → Google, a
 4. In Vercel, Project, Settings, Environment Variables, add `STRIPE_SECRET_KEY` (and optionally `PAY_LINK_SECRET`, any long random text). Redeploy.
 5. In `catalog.json` set `"payment": { "stripeEnabled": true }` and push.
 Pay-after-service links are in each calendar event's description; open or text it to the customer when the job is done.
+
+## Maintenance plans (Stripe subscriptions + calendar)
+Customers pick a start day and time; the same day repeats (weekly: every week, bi-weekly: every other week, monthly: same date 1 to 28). Days already held by another plan client are hidden because their repeating event is on your calendar.
+1. Stripe Dashboard, Developers, Webhooks, Add endpoint. URL: `https://jmdetailsmiami.com/api/stripe-webhook`. Event: `checkout.session.completed`.
+2. Copy the endpoint's **Signing secret** (`whsec_...`) and add it in Vercel as `STRIPE_WEBHOOK_SECRET`. Redeploy.
+3. Plan buttons only show once that secret exists. When a customer pays, the webhook adds a repeating event (with phone, vehicle, address, Stripe subscription id) to the calendar.
+To cancel a plan: cancel the subscription in Stripe and delete the repeating event from the calendar.

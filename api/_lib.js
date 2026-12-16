@@ -131,22 +131,30 @@ async function getBusy(timeMinMs, timeMaxMs) {
   return (cal.busy || []).map(b => ({ start: Date.parse(b.start), end: Date.parse(b.end) }));
 }
 
-async function createEvent({ summary, location, description, startMs, endMs }) {
+async function createEvent({ summary, location, description, startMs, endMs, recurrence, id }) {
   const token = await googleToken();
   const calId = encodeURIComponent(process.env.GOOGLE_CALENDAR_ID);
   const r = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${calId}/events`, {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      summary, location, description,
+      summary, location, description, ...(recurrence ? { recurrence } : {}), ...(id ? { id } : {}),
       start: { dateTime: new Date(startMs).toISOString(), timeZone: TZ },
       end: { dateTime: new Date(endMs).toISOString(), timeZone: TZ },
       reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 60 }] }
     })
   });
   const j = await r.json();
+  if (r.status === 409 && id) return { duplicate: true };
   if (!r.ok) throw new Error('event insert failed');
   return j;
+}
+
+// freeBusy over a long range, in chunks
+async function getBusyLong(minMs, maxMs) {
+  const out = []; const CH = 40 * 86400000;
+  for (let a = minMs; a < maxMs; a += CH) out.push(...await getBusy(a, Math.min(a + CH, maxMs)));
+  return out;
 }
 
 // ───────────── Twilio SMS ─────────────
@@ -187,5 +195,5 @@ const clean = (s, max) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u00
 module.exports = {
   catalog, ITEMS, ConfigError, TZ,
   zonedToUtcMs, localParts, todayLocal, addDays, weekday, isDate, isTime, slotsForDay, priceCart,
-  getBusy, createEvent, sendSms, rateLimited, clientIp, originOk, clean
+  getBusy, getBusyLong, createEvent, sendSms, rateLimited, clientIp, originOk, clean
 };

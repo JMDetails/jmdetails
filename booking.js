@@ -244,9 +244,7 @@
         pg.appendChild(b);
       });
       box.appendChild(pg);
-    } else box.appendChild(el('p', 'bk-sum-pay', plan
-      ? t('Maintenance plans are paid through JIM. We’ll send you the details after you book.', 'Los planes de mantenimiento se pagan por JIM. Te enviaremos los detalles al reservar.')
-      : t('No payment now. You pay after the service.', 'No pagas ahora. Pagas después del servicio.')));
+    } else box.appendChild(el('p', 'bk-sum-pay', t('No payment now. You pay after the service.', 'No pagas ahora. Pagas después del servicio.')));
     var payNow = stripeOn && state.pay === 'now';
     var btn = el('button', 'bk-confirm', state.submitting ? t('Booking…', 'Reservando…') : payNow ? t('Book and pay ', 'Reservar y pagar ') + money(tt.total) : t('Confirm booking', 'Confirmar reserva'));
     btn.type = 'button';
@@ -382,15 +380,7 @@
     summary.lines.forEach(function (id) { list.appendChild(el('li', null, items[id].name[lang()] + ' — ' + money(items[id].price))); });
     d.appendChild(list);
     d.appendChild(el('p', 'bk-done-total', t('Total ', 'Total ') + money(b.total)));
-    if (b.maintenance) {
-      var box = el('div', 'bk-jim');
-      box.appendChild(el('h4', null, t('Pay for your maintenance plan with JIM', 'Paga tu plan de mantenimiento con JIM')));
-      box.appendChild(el('p', null, t('Amount per visit: ', 'Monto por visita: ') + money(b.maintenance.price)));
-      if (b.maintenance.jimUrl) {
-        var a = el('a', 'bk-confirm', t('Pay with JIM', 'Pagar con JIM')); a.href = b.maintenance.jimUrl; a.target = '_blank'; a.rel = 'noopener'; box.appendChild(a);
-      } else box.appendChild(el('p', null, t('We’ll text you the JIM payment link shortly.', 'Te enviaremos el enlace de pago de JIM por mensaje.')));
-      d.appendChild(box);
-    } else if (b.pay === 'now') {
+    if (b.pay === 'now') {
       var pb = el('div', 'bk-jim');
       pb.appendChild(el('p', null, t('We couldn’t open the payment page. No problem, you can pay after the service.', 'No pudimos abrir la página de pago. No hay problema, puedes pagar después del servicio.')));
       d.appendChild(pb);
@@ -451,42 +441,11 @@
       if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
         fab.classList.toggle('away', en[0].isIntersecting); renderFab();
       }, { threshold: 0.05 }).observe(sec);
-      onLang(); render(); syncAddonCards(); fetchAvail(); returnFromPay(); initPlans();
+      onLang(); render(); syncAddonCards(); fetchAvail(); returnFromPay();
     }).catch(function () {
       var m = $('#bkMain'); m.textContent = 'Online booking is unavailable right now. Call or text (305) 927-8595.';
     });
   }
-  // ───── maintenance plans on Stripe (buttons appear only when the server has its Stripe key) ─────
-  function initPlans() {
-    var btns = $$('[data-start-plan]'); if (!btns.length || !(cat.payment && cat.payment.stripeEnabled === true)) { planReturn(); return; }
-    fetch('/api/stripe-status', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.stripe) return;
-      btns.forEach(function (b) { b.hidden = false; });
-      var n = $('#mpNote'), f = $('#faqPlan');
-      var en = 'Tap Start plan to set up automatic payments. You pay the per-visit price on your schedule, and we text you to book your first visit. Cancel anytime by calling or texting us.';
-      var es = 'Toca Empezar plan para configurar pagos automáticos. Pagas el precio por visita según tu calendario y te escribimos para agendar tu primera visita. Cancela cuando quieras llamando o escribiendo.';
-      [n, f].forEach(function (el) { if (el) { el.setAttribute('data-en', en); el.setAttribute('data-es', es); el.textContent = lang() === 'es' ? es : en; } });
-    }).catch(function () {});
-    planReturn();
-  }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-start-plan]'); if (!b || b.disabled) return;
-    e.preventDefault(); var label = b.textContent; b.disabled = true; b.textContent = t('Opening…', 'Abriendo…');
-    fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: b.getAttribute('data-start-plan'), lang: lang() }) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (j.url) { window.location.href = j.url; return; } throw 0; })
-      .catch(function () { b.disabled = false; b.textContent = label; toast(t('Couldn’t open the payment page. Please call or text ' + cat.owner.displayPhone + '.', 'No pudimos abrir la página de pago. Llama o escribe al ' + cat.owner.displayPhone + '.')); });
-  }, true);
-  function planReturn() {
-    var q = /[?&]plan=([01])/.exec(location.search); if (!q) return;
-    var ok = q[1] === '1', host = $('#maintenance .mp-wrap'); if (!host) return;
-    var d = el('div', 'mp-banner', ok
-      ? t('You’re signed up. We’ll text you to schedule your first visit. Questions? Call or text ' + cat.owner.displayPhone + '.', 'Quedaste inscrito. Te escribiremos para agendar tu primera visita. ¿Preguntas? Llama o escribe al ' + cat.owner.displayPhone + '.')
-      : t('No problem, nothing was charged. You can start a plan anytime.', 'No hay problema, no se cobró nada. Puedes empezar un plan cuando quieras.'));
-    host.insertBefore(d, host.firstChild);
-    try { history.replaceState(null, '', location.pathname + '#maintenance'); } catch (e2) {}
-  }
-
   // back from Stripe Checkout: ?paid=1 (paid) or ?paid=0 (closed the payment page)
   function returnFromPay() {
     var q = /[?&]paid=([01])/.exec(location.search); if (!q) return;

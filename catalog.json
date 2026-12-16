@@ -36,7 +36,6 @@
     "displayPhone": "(305) 927-8595"
   },
   "payment": {
-    "jimUrl": "https://pay.jim.com/jmdetails",
     "stripeEnabled": true
   },
   "items": [
@@ -319,7 +318,8 @@
       "name": {
         "en": "Maintenance Plan · Weekly · Small Vehicles",
         "es": "Plan de mantenimiento · Semanal · Vehículos pequeños"
-      }
+      },
+      "minutes": 120
     },
     {
       "id": "plan-small-biweekly",
@@ -331,7 +331,8 @@
       "name": {
         "en": "Maintenance Plan · Bi-Weekly · Small Vehicles",
         "es": "Plan de mantenimiento · Quincenal · Vehículos pequeños"
-      }
+      },
+      "minutes": 120
     },
     {
       "id": "plan-small-monthly",
@@ -343,7 +344,8 @@
       "name": {
         "en": "Maintenance Plan · Monthly · Small Vehicles",
         "es": "Plan de mantenimiento · Mensual · Vehículos pequeños"
-      }
+      },
+      "minutes": 120
     },
     {
       "id": "plan-large-weekly",
@@ -355,7 +357,8 @@
       "name": {
         "en": "Maintenance Plan · Weekly · Large Vehicles",
         "es": "Plan de mantenimiento · Semanal · Vehículos grandes"
-      }
+      },
+      "minutes": 120
     },
     {
       "id": "plan-large-biweekly",
@@ -367,7 +370,8 @@
       "name": {
         "en": "Maintenance Plan · Bi-Weekly · Large Vehicles",
         "es": "Plan de mantenimiento · Quincenal · Vehículos grandes"
-      }
+      },
+      "minutes": 120
     },
     {
       "id": "plan-large-monthly",
@@ -379,7 +383,8 @@
       "name": {
         "en": "Maintenance Plan · Monthly · Large Vehicles",
         "es": "Plan de mantenimiento · Mensual · Vehículos grandes"
-      }
+      },
+      "minutes": 120
     }
   ]
 }
