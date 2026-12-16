@@ -141,7 +141,7 @@ async function createEvent({ summary, location, description, startMs, endMs, rec
       summary, location, description, ...(recurrence ? { recurrence } : {}), ...(id ? { id } : {}),
       start: { dateTime: new Date(startMs).toISOString(), timeZone: TZ },
       end: { dateTime: new Date(endMs).toISOString(), timeZone: TZ },
-      reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 60 }] }
+      reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 10080 }, { method: 'popup', minutes: 1440 }] }
     })
   });
   const j = await r.json();
