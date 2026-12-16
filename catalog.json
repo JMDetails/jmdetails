@@ -109,7 +109,7 @@
       "group": "interior",
       "size": "small",
       "price": 65,
-      "minutes": 60,
+      "minutes": 90,
       "name": {
         "en": "Interior Only",
         "es": "Solo Interior"
@@ -141,7 +141,7 @@
       "group": "exterior",
       "size": "small",
       "price": 50,
-      "minutes": 40,
+      "minutes": 60,
       "name": {
         "en": "Exterior Only",
         "es": "Solo Exterior"
