@@ -1144,8 +1144,8 @@
   .nav-links { gap: 1.1rem; }
   .nav-links a { font-size: 0.66rem; letter-spacing: 0.12em; }
 }
-/* Below 1180px there is not room for 8 links: use the hamburger menu */
-@media (min-width: 901px) and (max-width: 1180px) {
+/* Below 1260px there is not room for 10 links: use the hamburger menu */
+@media (min-width: 901px) and (max-width: 1260px) {
   .nav-links { display: none !important; }
   .hamburger { display: flex !important; }
   nav { padding: 1rem 1.5rem; }
