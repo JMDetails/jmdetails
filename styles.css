@@ -1587,3 +1587,23 @@ body.bk-lock { overflow:hidden; }
 .pl-sum { margin:1rem 0 .2rem; padding:.8rem 1rem; border:1px solid var(--blue); background:rgba(30,144,255,.1); font-weight:600; font-size:.9rem; line-height:1.5; }
 #plPicker .bk-confirm { margin-top:1rem; width:100%; }
 
+
+/* maintenance redesign */
+.mp-banner-strip{display:flex;align-items:center;justify-content:center;gap:1.2rem 2rem;flex-wrap:wrap;padding:1.3rem 1.2rem;background:linear-gradient(90deg,#0a3d7a,#1E90FF);color:#fff;text-decoration:none;text-align:center}
+.mp-banner-strip strong{font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.mp-banner-strip span{font-size:.9rem}.mp-banner-strip span b{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem}
+.mp-banner-strip em{font-style:normal;background:#fff;color:#050505;font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:.9rem 1.6rem}
+.mp-banner-strip:hover em{background:#dbeafe}
+#maintenance.mp-section{background:linear-gradient(rgba(5,5,5,.88),rgba(5,5,5,.95)),url(img010.jpg) center/cover scroll}
+#maintenance .mp-plan{position:relative;background:rgba(14,20,32,.85);display:flex;flex-direction:column;align-items:center}
+#maintenance .mp-plan-grid{gap:1.2rem;align-items:stretch}
+#maintenance .mp-plan.pop{transform:scale(1.05);z-index:1;border-color:var(--blue);box-shadow:0 0 50px rgba(30,144,255,.35),inset 0 0 40px rgba(30,144,255,.08);background:linear-gradient(180deg,rgba(30,144,255,.16),rgba(14,20,32,.92))}
+.mp-ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#fff;color:#050505;font-weight:800;font-size:.7rem;letter-spacing:.16em;padding:.4rem 1rem;text-transform:uppercase;white-space:nowrap}
+.mp-save{background:rgba(30,144,255,.15);color:var(--blue-light);font-weight:700;font-size:.66rem;letter-spacing:.08em;padding:.35rem .7rem;margin-bottom:.8rem;text-transform:uppercase}
+.mp-was{color:var(--gray);font-size:.8rem;margin-top:1rem}
+.mp-was s{font-size:1.2rem;font-weight:600}
+.mp-ghost{visibility:hidden}
+.mp-month{color:#b7c3d4;font-size:.78rem;margin-top:.8rem}
+#maintenance .mp-start{margin-top:auto}
+#maintenance .mp-month+.mp-start{margin-top:1.1rem}
+@media(max-width:900px){#maintenance .mp-plan.pop{transform:none}.mp-banner-strip strong{font-size:1.5rem}#maintenance.mp-section{background-attachment:scroll}.mp-ghost{display:none}#maintenance .mp-plan-grid{gap:1.6rem}}
