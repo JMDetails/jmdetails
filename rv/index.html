@@ -90,6 +90,12 @@ fieldset,.done{padding:22px 16px}
 }
 @media(max-width:480px){.fields{grid-template-columns:1fr}.facts b{font-size:1.25rem}nav .btn{padding:7px 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{position:relative;display:flex;align-items:center;min-height:max(600px,min(820px,calc(100vh - 72px)))}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,24,54,.9),rgba(9,24,54,.6) 45%,rgba(9,24,54,.05) 75%)}
+.hero>div{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:40px 20px}
+.hero>div>*{max-width:560px}
+@media(max-width:800px){.hero{min-height:720px;align-items:stretch}.hero>div{display:flex;flex-direction:column;padding:28px 20px}.hero p{margin-top:auto;margin-bottom:18px}.hero::after{background:linear-gradient(rgba(9,24,54,.88),rgba(9,24,54,.15) 34%,rgba(9,24,54,.1) 58%,rgba(9,24,54,.92) 82%)}}
 </style>
 </head>
 <body>
@@ -98,7 +104,7 @@ fieldset,.done{padding:22px 16px}
 <nav><a class="btn ghost" href="#home" data-en="Home" data-es="Inicio">Home</a><a class="btn ghost" href="#work" data-en="Our Work" data-es="Trabajos">Our Work</a><a class="btn" href="#book" data-en="Book Now" data-es="Reservar">Book Now</a><button class="btn ghost" id="lang" type="button">ES</button></nav>
 </header>
 <main id="home">
-<section class="hero half">
+<section class="hero">
 <div><h1 data-en="Your RV deserves nothing less." data-es="Tu RV merece lo mejor.">Your RV deserves nothing less.</h1><p data-en="Mobile RV washing in Miami-Dade and Broward. We come to wherever your RV is parked." data-es="Lavado de RV a domicilio en Miami-Dade y Broward. Vamos hasta donde esté tu RV.">Mobile RV washing in Miami-Dade and Broward. We come to wherever your RV is parked.</p><div class="actions"><a class="btn white" href="#book" data-en="Book your wash" data-es="Reserva tu lavado">Book your wash</a><a class="btn ghost" href="sms:+13059278595" data-en="Text (305) 927-8595" data-es="Texto (305) 927-8595">Text (305) 927-8595</a></div></div>
 <img src="/rv/action.jpg" alt="JM Details foam washing a travel trailer">
 </section>
