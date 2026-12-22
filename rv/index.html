@@ -7,10 +7,10 @@
 <meta name="claude:search" content="One-page mobile RV wash website for JM Details in English and Spanish, with work photos, reviews and a booking calendar priced by RV length. Clean navy and white design with large photos.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0d2248;--blue:#0a63c9;--ink:#14213d;--mute:#55627a;--soft:#eef2f7;--line:#d7dee9}
+:root{--navy:#0d2248;--blue:#0a63c9;--ink:#14213d;--mute:#3d485e;--soft:#c5ccd6;--line:#b3bcc9;--paper:#d8dde4;--card:#e8ebef}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{color:var(--ink);font:400 17px/1.65 Montserrat,system-ui,sans-serif;background:#fff;overflow-x:hidden}
+body{color:var(--ink);font:400 17px/1.65 Montserrat,system-ui,sans-serif;background:var(--paper);overflow-x:hidden}
 h1,h2{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;line-height:1.02}
 h2{font-size:clamp(2.4rem,5vw,3.6rem);color:var(--navy);margin-bottom:28px}
 a{color:inherit}
@@ -26,7 +26,7 @@ nav{display:flex;justify-content:center;gap:8px}
 .btn{display:inline-block;background:var(--blue);color:#fff;border:2px solid var(--blue);border-radius:4px;padding:15px 30px;font:700 16px Montserrat,sans-serif;text-decoration:none;cursor:pointer}
 .btn:disabled{opacity:.6}
 .btn.ghost{background:none;border-color:currentColor;color:inherit}
-.btn.white{background:#fff;border-color:#fff;color:var(--navy)}
+.btn.white{background:var(--paper);border-color:var(--paper);color:var(--navy)}
 nav .btn{padding:7px 16px;font-size:14px}
 .half{display:grid;grid-template-columns:1fr 1fr}
 .half>img{width:100%;height:680px;object-fit:cover;display:block}
@@ -36,7 +36,7 @@ nav .btn{padding:7px 16px;font-size:14px}
 .hero h1{font-size:clamp(3.4rem,6.5vw,6rem)}
 .hero p{margin:22px 0 32px;font-size:19px;color:#dce6f7;max-width:26em}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
-.facts{background:#fff;border-bottom:1px solid var(--line)}
+.facts{background:var(--paper);border-bottom:1px solid var(--line)}
 .facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding-top:30px;padding-bottom:30px;gap:10px}
 .facts b{display:block;font:800 1.9rem/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--navy)}
 .facts span{font-size:14px;color:var(--mute)}
@@ -45,25 +45,25 @@ nav .btn{padding:7px 16px;font-size:14px}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .gal img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.cards blockquote{background:#fff;border:1px solid var(--line);padding:34px 30px;font-size:18px}
+.cards blockquote{background:var(--card);border:1px solid var(--line);padding:34px 30px;font-size:18px}
 .cards b{display:block;margin-top:18px;font-size:15px;color:var(--blue)}
 .book{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:start;text-align:left}
-fieldset,.done{background:#fff;border:1px solid var(--line);border-radius:6px;padding:32px;margin-bottom:22px;min-width:0}
+fieldset,.done{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:32px;margin-bottom:22px;min-width:0}
 legend{float:left;width:100%;font:800 2rem 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--navy);margin-bottom:18px}
 .fields{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .fields label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute);min-width:0}
 .fields .wide{grid-column:1/-1}
 .fields .check{flex-direction:row;gap:12px;align-items:center;color:var(--ink);font-weight:600;font-size:17px}
 .check input{width:22px;height:22px}
-input:not([type=checkbox]),select,textarea{font:500 17px Montserrat,sans-serif;background:#fff;color:var(--ink);border:1px solid #a9b6cc;border-radius:4px;padding:15px;width:100%}
+input:not([type=checkbox]),select,textarea{font:500 17px Montserrat,sans-serif;background:#f3f4f6;color:var(--ink);border:1px solid #8f9bae;border-radius:4px;padding:15px;width:100%}
 .hp{position:absolute;left:-9999px}
 .calhead{clear:both;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;font-size:19px;text-transform:capitalize}
-.calhead button{width:48px;height:48px;border-radius:4px;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:24px;cursor:pointer}
+.calhead button{width:48px;height:48px;border-radius:4px;border:1px solid var(--line);background:#f3f4f6;color:var(--navy);font-size:24px;cursor:pointer}
 .calhead button:disabled{opacity:.3}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
 .cal span{font-size:13px;color:var(--mute);text-transform:capitalize}
-.cal button{min-height:58px;border:1px solid var(--line);border-radius:4px;font:700 17px Montserrat,sans-serif;background:#fff;color:var(--navy);cursor:pointer}
-.cal button:disabled{background:var(--soft);color:#8f98a8;text-decoration:line-through;cursor:default}
+.cal button{min-height:58px;border:1px solid var(--line);border-radius:4px;font:700 17px Montserrat,sans-serif;background:#f3f4f6;color:var(--navy);cursor:pointer}
+.cal button:disabled{background:var(--soft);color:#667085;text-decoration:line-through;cursor:default}
 .cal button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .note{font-size:14px;color:var(--mute);margin:12px 0}
 .sum{position:sticky;top:96px;background:var(--navy);color:#fff;border-radius:6px;padding:34px 28px;text-align:center}
