@@ -167,6 +167,12 @@ figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:10px}
 #work>.bafull,#work .bafull{width:100vw;margin:24px 0 24px calc(50% - 50vw)}
 #work .bafull .ba{height:calc(100vh - 190px);height:calc(100svh - 190px)}
 @media(max-width:800px){#work{padding-top:56px}#work .bafull .ba{height:calc(100svh - 220px)}}
+.washbg{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 6vw 60px;overflow:hidden}
+.washbg>.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;object-position:50% 40%}
+.washbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,34,72,.93),rgba(13,34,72,.72) 45%,rgba(13,34,72,.1) 80%)}
+.washbg>:not(.bgimg){position:relative;z-index:1;max-width:520px;background:none;box-shadow:none;padding:0}
+.washbg h2,.washbg h3,.washbg p,.washbg li,.washbg b,.washbg small{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+@media(max-width:800px){.washbg{padding:140px 20px 48px}.washbg>.bgimg{object-position:72% 40%}.washbg::after{background:rgba(13,34,72,.66)}}
 </style>
 </head>
 <body>
@@ -180,8 +186,8 @@ figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:10px}
 <img src="/rv/action.jpg" alt="JM Details foam washing a travel trailer">
 </section>
 <div class="facts"><div class="wrap"><div><b data-en="We come to you" data-es="Vamos a ti">We come to you</b><span data-en="Mobile service" data-es="Servicio a domicilio">Mobile service</span></div><div><b data-en="7 days a week" data-es="7 días">7 days a week</b><span data-en="Including weekends" data-es="Incluye fines de semana">Including weekends</span></div><div><b data-en="Two counties" data-es="Dos condados">Two counties</b><span data-en="Miami-Dade and Broward" data-es="Miami-Dade y Broward">Miami-Dade and Broward</span></div></div></div>
-<section class="half">
-<img src="/rv/handwash.jpg" alt="Hand washing a motorhome" style="object-position:50% 30%">
+<section class="washbg"><img class="bgimg" src="/rv/handwash.jpg" alt="Hand washing a motorhome" style="object-position:50% 30%">
+
 <div><h2 data-en="What your wash includes" data-es="Qué incluye tu lavado">What your wash includes</h2><ul class="inc"><li><div><b data-en="Pre-wash" data-es="Prelavado">Pre-wash</b><small data-en="Removes all heavy dirt and contaminants." data-es="Quita toda la suciedad pesada y los contaminantes.">Removes all heavy dirt and contaminants.</small></div></li><li><div><b data-en="Foam wash" data-es="Lavado con espuma">Foam wash</b><small data-en="Thick foam clings to the surface and loosens grime so it lifts off safely." data-es="Una espuma espesa se adhiere a la superficie y afloja la mugre para quitarla sin dañar.">Thick foam clings to the surface and loosens grime so it lifts off safely.</small></div></li><li><div><b data-en="Hand wash" data-es="Lavado a mano">Hand wash</b><small data-en="Washed by hand to get rid of all the dirt." data-es="Lavado a mano para eliminar toda la suciedad.">Washed by hand to get rid of all the dirt.</small></div></li><li><div><b data-en="Black streak removal" data-es="Remoción de rayas negras">Black streak removal</b><small data-en="Removes all the dark streaks that rain and roof runoff leave down the sides." data-es="Quita todas las rayas oscuras que la lluvia y el agua del techo dejan en los lados.">Removes all the dark streaks that rain and roof runoff leave down the sides.</small></div></li><li><div><b data-en="Spray wax" data-es="Cera en spray">Spray wax</b><small data-en="Protects your RV’s paint for 5 to 8 weeks." data-es="Protege la pintura de tu RV de 5 a 8 semanas.">Protects your RV’s paint for 5 to 8 weeks.</small></div></li></ul></div>
 </section>
 <section class="quote" id="quote"><img src="/rv/brush.jpg" alt="Brushing down a travel trailer"><div class="qbox"><h2 data-en="Get a free quote" data-es="Cotización gratis">Get a free quote</h2><label for="slide" data-en="Slide to your RV length" data-es="Desliza al largo de tu RV">Slide to your RV length</label><div class="qfeet" id="qfeet">30 ft</div><input type="range" id="slide" min="10" max="60" value="30"><div class="total" id="qtotal" aria-live="polite">$435</div><p class="note" data-en="Exterior wash. The roof is extra." data-es="Lavado exterior. El techo es aparte.">Exterior wash. The roof is extra.</p><a class="btn" id="usequote" href="#book" data-en="Book this wash" data-es="Reservar este lavado">Book this wash</a></div></section>
