@@ -142,6 +142,12 @@ figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:10px}
 @media(max-width:800px){.gal{grid-template-columns:1fr}figure{padding:28px 20px 0}}
 .half>img.roofimg{height:auto;align-self:center;aspect-ratio:800/493}
 @media(max-width:800px){.half>img.roofimg{height:auto;order:-1}}
+.roofbg{position:relative;min-height:88vh;display:flex;align-items:center;justify-content:flex-start;padding:80px 6vw;overflow:hidden}
+.roofbg>.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+.roofbg>:not(.bgimg){position:relative;background:var(--card);padding:36px;max-width:460px;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.bawrap{max-width:460px;margin:40px auto 0}
+.bawrap figure{margin:0}
+@media(max-width:800px){.roofbg{align-items:flex-end;min-height:640px;padding:24px 16px}.roofbg>:not(.bgimg){padding:24px}}
 </style>
 </head>
 <body>
@@ -163,10 +169,11 @@ figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:10px}
 <section class="block soft center" id="work"><div class="wrap"><h2 data-en="Our work" data-es="Nuestro trabajo">Our work</h2>
 <!-- add new photos here -->
 <div class="gal"><img src="/rv/foam.jpg" alt="Motorhome covered in foam"><img src="/rv/front.jpg" alt="Motorhome, front view"><img src="/rv/puma.jpg" alt="Travel trailer at a campsite"></div>
-</div></section>
-<section class="half soft">
+</div><div class="bawrap"><figure><div class="ba" id="ba"><img src="/rv/roof-after.jpg" alt="RV roof after"><img src="/rv/roof-before.jpg" alt="RV roof before" class="top"><span class="tag l" data-en="Before" data-es="Antes">Before</span><span class="tag r" data-en="After" data-es="Después">After</span><i aria-hidden="true"></i><input type="range" id="baslide" min="0" max="100" value="50" aria-label="Before and after"></div><figcaption data-en="Example photo. Drag to compare." data-es="Foto de ejemplo. Desliza para comparar.">Example photo. Drag to compare.</figcaption></figure></div>
+</section>
+<section class="roofbg"><img class="bgimg" src="/rv/roof.jpg" alt="Top of an RV roof">
 <div><h2 data-en="Need the roof too?" data-es="¿También el techo?">Need the roof too?</h2><p style="margin-bottom:24px;font-size:19px" data-en="The roof is a separate add-on. Check the box when you book." data-es="El techo es un extra aparte. Marca la casilla al reservar.">The roof is a separate add-on. Check the box when you book.</p><p><a class="btn" href="#book" data-en="Add it to a booking" data-es="Agrégalo a tu reserva">Add it to a booking</a></p></div>
-<img class="roofimg" src="/rv/roof.jpg" alt="Top of an RV roof">
+
 </section>
 <section class="block soft center" id="book"><div class="wrap"><h2 data-en="Book your RV wash" data-es="Reserva tu lavado de RV">Book your RV wash</h2>
 <form id="form" class="book">
@@ -216,6 +223,7 @@ function quote(){
 $('slide').addEventListener('input',quote);
 const solid=()=>document.querySelector('header').classList.toggle('scrolled',scrollY>30);
 addEventListener('scroll',solid,{passive:true});solid();
+$('baslide').addEventListener('input',e=>$('ba').style.setProperty('--p',e.target.value+'%'));
 $('usequote').addEventListener('click',()=>{$('feet').value=$('slide').value;price()});
 function calendar(){
   const [y,m]=month.split('-').map(Number),first=new Date(Date.UTC(y,m-1,1)),box=$('cal');
