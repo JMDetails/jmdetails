@@ -182,12 +182,14 @@ figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:10px}
 #quote .qbox p,#quote .qbox label{font-size:1.15rem}
 #quote .qbox button,#quote .qbox .btn{font-size:1.15rem;padding:18px 40px}
 @media(max-width:800px){#quote{padding:130px 14px 28px}#quote .qbox{padding:40px 22px}}
+header #lang{position:absolute;top:10px;right:12px;width:auto;min-height:0;margin:0;padding:5px 10px;font:600 12px Montserrat,sans-serif;line-height:1.3;color:#fff;background:rgba(13,34,72,.35);border:1px solid rgba(255,255,255,.75);border-radius:4px;cursor:pointer}
 </style>
 </head>
 <body>
 <header>
 <a class="logo" href="#home"><img src="/rv/img003.png" alt="JM Details, home"></a>
-<nav><a class="btn ghost" href="#home" data-en="Home" data-es="Inicio">Home</a><a class="btn ghost" href="#work" data-en="Our Work" data-es="Trabajos">Our Work</a><a class="btn" href="#book" data-en="Book Now" data-es="Reservar">Book Now</a><button class="btn ghost" id="lang" type="button">ES</button></nav>
+<nav><a class="btn ghost" href="#home" data-en="Home" data-es="Inicio">Home</a><a class="btn ghost" href="#work" data-en="Our Work" data-es="Trabajos">Our Work</a><a class="btn" href="#book" data-en="Book Now" data-es="Reservar">Book Now</a></nav>
+<button id="lang" type="button">Español</button>
 </header>
 <main id="home">
 <section class="hero">
@@ -334,7 +336,7 @@ function setLang(l){
   lang=l;try{localStorage.setItem('jmLang',l)}catch(e){}
   document.documentElement.lang=l;
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[l]);
-  $('lang').textContent=l==='en'?'ES':'EN';$('go').textContent=t('Confirm booking','Confirmar reserva');
+  $('lang').textContent=l==='en'?'Español':'English';$('go').textContent=t('Confirm booking','Confirmar reserva');
   $('msg').textContent='';$('text').hidden=true;calendar();price();quote();
 }
 $('lang').addEventListener('click',()=>setLang(lang==='en'?'es':'en'));
