@@ -222,6 +222,20 @@ header .topright .btn{font-size:14px;padding:9px 18px}
 @media(prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee .track{animation:none}.marquee .set[aria-hidden]{display:none}}
 .reviews .marquee blockquote{background:var(--card);color:var(--navy);padding:24px;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.25);white-space:normal}
 .reviews .marquee blockquote b{color:var(--navy)}
+.rv-in{opacity:0;translate:0 28px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),box-shadow .25s,scale .25s}
+.rv-in.on{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:no-preference){
+.hero>img,.hero>.bgimg{animation:heroZoom 9s ease-out both}
+.hero h1,.hero p,.hero div>a{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero p{animation-delay:.15s}.hero div>a{animation-delay:.3s}
+.btn,.topright button,.legalbtns button{transition:translate .2s,box-shadow .2s,background-color .2s}
+.gal img{transition:scale .35s,box-shadow .35s,opacity .7s,translate .7s}
+@media(hover:hover){.btn:hover,.topright button:hover,.legalbtns button:hover{translate:0 -2px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.gal img:hover{scale:1.03;box-shadow:0 18px 40px rgba(13,34,72,.3)}}
+dialog.legal[open]{animation:rise .35s ease both}
+}
+@keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes heroZoom{from{scale:1.08}to{scale:1}}
 </style>
 </head>
 <body>
@@ -380,6 +394,13 @@ function setLang(l){
 $('lang').addEventListener('click',()=>setLang(lang==='en'?'es':'en'));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const d=$(b.dataset.open);d.showModal();d.scrollTop=0}));
 document.querySelectorAll('dialog .x').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.facts>*,.inc li,.washbg h2,.qbox,#work h2,.bafull,.gal img,.roofbg>:not(.bgimg),#book h2,#form,.reviews h2,.marquee,.contact>div,#contact~section h2,details,footer .wrap').forEach(el=>{
+    const i=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=Math.min(i,4)*90+'ms';el.classList.add('rv-in');io.observe(el);
+    el.addEventListener('transitionend',()=>{if(el.classList.contains('on'))el.style.transitionDelay='0ms'});
+  });
+}
 function start(data){
   FIELDS.forEach(id=>{if(data[id]!=null)$(id).value=data[id]});
   if(data.roof)$('roof').checked=true;
