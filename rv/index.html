@@ -148,6 +148,11 @@ figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:10px}
 .bawrap{max-width:460px;margin:40px auto 0}
 .bawrap figure{margin:0}
 @media(max-width:800px){.roofbg{align-items:flex-end;min-height:640px;padding:24px 16px}.roofbg>:not(.bgimg){padding:24px}}
+.roofbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,34,72,.82),rgba(13,34,72,.45) 40%,transparent 70%)}
+.roofbg>:not(.bgimg){z-index:1;background:none;box-shadow:none;padding:0}
+.roofbg>:not(.bgimg),.roofbg h2,.roofbg p{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.roofbg .btn,.roofbg a,.roofbg button{text-shadow:none}
+@media(max-width:800px){.roofbg::after{background:linear-gradient(0deg,rgba(13,34,72,.9),rgba(13,34,72,.6) 30%,transparent 62%)}.roofbg>:not(.bgimg){padding:0}}
 </style>
 </head>
 <body>
