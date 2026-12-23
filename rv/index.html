@@ -153,6 +153,12 @@ figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:10px}
 .roofbg>:not(.bgimg),.roofbg h2,.roofbg p{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .roofbg .btn,.roofbg a,.roofbg button{text-shadow:none}
 @media(max-width:800px){.roofbg::after{background:linear-gradient(0deg,rgba(13,34,72,.9),rgba(13,34,72,.6) 30%,transparent 62%)}.roofbg>:not(.bgimg){padding:0}}
+.bafull{padding:0}
+.bafull .bawrap{max-width:none;margin:0}
+.bafull figure{position:relative;margin:0;width:100%}
+.bafull .ba{width:100%;max-width:none;height:100vh;height:100svh;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.bafull .ba img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.bafull figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#fff;text-shadow:0 1px 6px #000;pointer-events:none}
 </style>
 </head>
 <body>
@@ -174,8 +180,9 @@ figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:10px}
 <section class="block soft center" id="work"><div class="wrap"><h2 data-en="Our work" data-es="Nuestro trabajo">Our work</h2>
 <!-- add new photos here -->
 <div class="gal"><img src="/rv/foam.jpg" alt="Motorhome covered in foam"><img src="/rv/front.jpg" alt="Motorhome, front view"><img src="/rv/puma.jpg" alt="Travel trailer at a campsite"></div>
-</div><div class="bawrap"><figure><div class="ba" id="ba"><img src="/rv/roof-after.jpg" alt="RV roof after"><img src="/rv/roof-before.jpg" alt="RV roof before" class="top"><span class="tag l" data-en="Before" data-es="Antes">Before</span><span class="tag r" data-en="After" data-es="Después">After</span><i aria-hidden="true"></i><input type="range" id="baslide" min="0" max="100" value="50" aria-label="Before and after"></div><figcaption data-en="Example photo. Drag to compare." data-es="Foto de ejemplo. Desliza para comparar.">Example photo. Drag to compare.</figcaption></figure></div>
+</div>
 </section>
+<section class="bafull"><div class="bawrap"><figure><div class="ba" id="ba"><img src="/rv/roof-after.jpg" alt="RV roof after"><img src="/rv/roof-before.jpg" alt="RV roof before" class="top"><span class="tag l" data-en="Before" data-es="Antes">Before</span><span class="tag r" data-en="After" data-es="Después">After</span><i aria-hidden="true"></i><input type="range" id="baslide" min="0" max="100" value="50" aria-label="Before and after"></div><figcaption data-en="Example photo. Drag to compare." data-es="Foto de ejemplo. Desliza para comparar.">Example photo. Drag to compare.</figcaption></figure></div></section>
 <section class="roofbg"><img class="bgimg" src="/rv/roof.jpg" alt="Top of an RV roof">
 <div><h2 data-en="Need the roof too?" data-es="¿También el techo?">Need the roof too?</h2><p style="margin-bottom:24px;font-size:19px" data-en="The roof is a separate add-on. Check the box when you book." data-es="El techo es un extra aparte. Marca la casilla al reservar.">The roof is a separate add-on. Check the box when you book.</p><p><a class="btn" href="#book" data-en="Add it to a booking" data-es="Agrégalo a tu reserva">Add it to a booking</a></p></div>
 
