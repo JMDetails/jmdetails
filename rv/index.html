@@ -140,6 +140,8 @@ figure{padding:48px 20px;justify-self:center;width:100%;max-width:520px}
 .tag.l{left:14px}.tag.r{right:14px}
 figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:10px}
 @media(max-width:800px){.gal{grid-template-columns:1fr}figure{padding:28px 20px 0}}
+.half>img.roofimg{height:auto;align-self:center;aspect-ratio:800/493}
+@media(max-width:800px){.half>img.roofimg{height:auto;order:-1}}
 </style>
 </head>
 <body>
@@ -164,7 +166,7 @@ figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:10px}
 </div></section>
 <section class="half soft">
 <div><h2 data-en="Need the roof too?" data-es="¿También el techo?">Need the roof too?</h2><p style="margin-bottom:24px;font-size:19px" data-en="The roof is a separate add-on. Check the box when you book." data-es="El techo es un extra aparte. Marca la casilla al reservar.">The roof is a separate add-on. Check the box when you book.</p><p><a class="btn" href="#book" data-en="Add it to a booking" data-es="Agrégalo a tu reserva">Add it to a booking</a></p></div>
-<figure><div class="ba" id="ba"><img src="/rv/roof-after.jpg" alt="RV roof after"><img src="/rv/roof-before.jpg" alt="RV roof before" class="top"><span class="tag l" data-en="Before" data-es="Antes">Before</span><span class="tag r" data-en="After" data-es="Después">After</span><i aria-hidden="true"></i><input type="range" id="baslide" min="0" max="100" value="50" aria-label="Before and after"></div><figcaption data-en="Example photo. Drag to compare." data-es="Foto de ejemplo. Desliza para comparar.">Example photo. Drag to compare.</figcaption></figure>
+<img class="roofimg" src="/rv/roof.jpg" alt="Top of an RV roof">
 </section>
 <section class="block soft center" id="book"><div class="wrap"><h2 data-en="Book your RV wash" data-es="Reserva tu lavado de RV">Book your RV wash</h2>
 <form id="form" class="book">
@@ -212,7 +214,6 @@ function quote(){
   const f=+$('slide').value;$('qfeet').textContent=f+t(' ft',' pies');$('qtotal').textContent=money(f*14.5);
 }
 $('slide').addEventListener('input',quote);
-$('baslide').addEventListener('input',e=>$('ba').style.setProperty('--p',e.target.value+'%'));
 const solid=()=>document.querySelector('header').classList.toggle('scrolled',scrollY>30);
 addEventListener('scroll',solid,{passive:true});solid();
 $('usequote').addEventListener('click',()=>{$('feet').value=$('slide').value;price()});
