@@ -128,6 +128,18 @@ nav .btn.ghost{background:rgba(9,24,54,.25)}
 .quote{min-height:max(640px,100vh);min-height:max(640px,100svh);padding-top:90px}
 .quote>img{object-position:50% 23%}
 @media(max-width:800px){.hero{min-height:max(720px,100svh)}.hero>div{padding-top:130px}.quote{min-height:max(700px,100svh);padding-top:14px}.quote>img{object-position:50% 30%}}
+.gal{grid-template-columns:repeat(3,1fr)}
+figure{padding:48px 20px;justify-self:center;width:100%;max-width:520px}
+.ba{--p:50%;position:relative;aspect-ratio:496/720;overflow:hidden;border-radius:6px;box-shadow:0 18px 44px rgba(13,34,72,.25)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba .top{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba i{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.ba i::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font:700 22px Montserrat,sans-serif;font-style:normal;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;cursor:ew-resize;touch-action:pan-y}
+.tag{position:absolute;bottom:14px;background:rgba(9,24,54,.85);color:#fff;font:800 1.2rem 'Barlow Condensed',sans-serif;text-transform:uppercase;padding:4px 14px;border-radius:4px}
+.tag.l{left:14px}.tag.r{right:14px}
+figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:800px){.gal{grid-template-columns:1fr}figure{padding:28px 20px 0}}
 </style>
 </head>
 <body>
@@ -148,11 +160,11 @@ nav .btn.ghost{background:rgba(9,24,54,.25)}
 <section class="quote" id="quote"><img src="/rv/brush.jpg" alt="Brushing down a travel trailer"><div class="qbox"><h2 data-en="Get a free quote" data-es="Cotización gratis">Get a free quote</h2><label for="slide" data-en="Slide to your RV length" data-es="Desliza al largo de tu RV">Slide to your RV length</label><div class="qfeet" id="qfeet">30 ft</div><input type="range" id="slide" min="10" max="60" value="30"><div class="total" id="qtotal" aria-live="polite">$435</div><p class="note" data-en="Exterior wash. The roof is extra." data-es="Lavado exterior. El techo es aparte.">Exterior wash. The roof is extra.</p><a class="btn" id="usequote" href="#book" data-en="Book this wash" data-es="Reservar este lavado">Book this wash</a></div></section>
 <section class="block soft center" id="work"><div class="wrap"><h2 data-en="Our work" data-es="Nuestro trabajo">Our work</h2>
 <!-- add new photos here -->
-<div class="gal"><img src="/rv/foam.jpg" alt="Motorhome covered in foam"><img src="/rv/front.jpg" alt="Motorhome, front view"></div>
+<div class="gal"><img src="/rv/foam.jpg" alt="Motorhome covered in foam"><img src="/rv/front.jpg" alt="Motorhome, front view"><img src="/rv/puma.jpg" alt="Travel trailer at a campsite"></div>
 </div></section>
 <section class="half soft">
 <div><h2 data-en="Need the roof too?" data-es="¿También el techo?">Need the roof too?</h2><p style="margin-bottom:24px;font-size:19px" data-en="The roof is a separate add-on. Check the box when you book." data-es="El techo es un extra aparte. Marca la casilla al reservar.">The roof is a separate add-on. Check the box when you book.</p><p><a class="btn" href="#book" data-en="Add it to a booking" data-es="Agrégalo a tu reserva">Add it to a booking</a></p></div>
-<img src="/rv/puma.jpg" alt="Travel trailer at a campsite">
+<figure><div class="ba" id="ba"><img src="/rv/roof-after.jpg" alt="RV roof after"><img src="/rv/roof-before.jpg" alt="RV roof before" class="top"><span class="tag l" data-en="Before" data-es="Antes">Before</span><span class="tag r" data-en="After" data-es="Después">After</span><i aria-hidden="true"></i><input type="range" id="baslide" min="0" max="100" value="50" aria-label="Before and after"></div><figcaption data-en="Example photo. Drag to compare." data-es="Foto de ejemplo. Desliza para comparar.">Example photo. Drag to compare.</figcaption></figure>
 </section>
 <section class="block soft center" id="book"><div class="wrap"><h2 data-en="Book your RV wash" data-es="Reserva tu lavado de RV">Book your RV wash</h2>
 <form id="form" class="book">
@@ -200,6 +212,7 @@ function quote(){
   const f=+$('slide').value;$('qfeet').textContent=f+t(' ft',' pies');$('qtotal').textContent=money(f*14.5);
 }
 $('slide').addEventListener('input',quote);
+$('baslide').addEventListener('input',e=>$('ba').style.setProperty('--p',e.target.value+'%'));
 const solid=()=>document.querySelector('header').classList.toggle('scrolled',scrollY>30);
 addEventListener('scroll',solid,{passive:true});solid();
 $('usequote').addEventListener('click',()=>{$('feet').value=$('slide').value;price()});
