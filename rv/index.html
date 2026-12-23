@@ -209,6 +209,8 @@ header .topright .btn{display:flex;align-items:center;min-height:0;margin:0;padd
 header .topright{align-items:center}
 header .topright .btn{font-size:17px;padding:12px 26px}
 @media(max-width:800px){header .topright .btn{font-size:15px;padding:11px 18px}}
+@media(min-width:801px) and (max-width:1150px){header{grid-template-columns:1fr;row-gap:10px}header .logo{justify-self:start}header nav{grid-column:1;justify-self:center}}
+@media(max-width:380px){header .topright{gap:5px;right:8px}header .topright .btn{font-size:14px;padding:9px 12px}header .topright #lang{padding:4px 7px}header .logo img{width:128px;height:auto}}
 </style>
 </head>
 <body>
