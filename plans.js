@@ -112,7 +112,7 @@
       body.appendChild(wrap);
     }
     if (st.date && st.time) body.appendChild(el('p', 'pl-sum', describe(plan, st.date, st.time) + ' · $' + plan.price + t(' per visit', ' por visita')));
-    var go = el('button', 'bk-confirm', st.busy ? t('Opening…', 'Abriendo…') : t('Continue to payment', 'Continuar al pago')); go.type = 'button';
+    var go = el('button', 'bk-confirm' + (st.ok ? ' ok' : st.busy ? ' busy' : ''), st.ok ? t('✓ Opening payment', '✓ Abriendo pago') : st.busy ? t('Opening…', 'Abriendo…') : t('Continue to payment', 'Continuar al pago')); go.type = 'button';
     go.disabled = !(st.date && st.time) || st.busy; go.addEventListener('click', submit); body.appendChild(go);
     body.appendChild(el('p', 'bk-sum-hint', t('You’re charged $' + plan.price + ' now for your first visit, then on your schedule. Cancel anytime.', 'Se cobra $' + plan.price + ' ahora por tu primera visita, y luego según tu calendario. Cancela cuando quieras.')));
   }
@@ -123,7 +123,7 @@
     fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: plan.id, date: st.date, time: st.time, lang: lang() }) })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (res) {
-        if (res.j.url) { window.location.href = res.j.url; return; }
+        if (res.j.url) { st.ok = true; render(); setTimeout(function () { window.location.href = res.j.url; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 600); return; }
         st.busy = false;
         if (res.s === 409) { st.date = ''; st.time = ''; st.msg = t('That day was just taken. Please pick another.', 'Ese día acaba de ocuparse. Elige otro.'); load(); return; }
         st.msg = t('We couldn’t open the payment page. Please call or text ' + cat.owner.displayPhone + '.', 'No pudimos abrir la página de pago. Llama o escribe al ' + cat.owner.displayPhone + '.'); render();

@@ -83,7 +83,7 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (state.availKey !== key) return;
-        state.loading = false;
+        state.loading = false; state.landed = true;
         if (!res.ok) { state.error = 'unavailable'; state.avail = null; }
         else { state.avail = res.j.days || {}; state.stripeLive = res.j.stripe === true; }
         renderCalendar(); renderSummary();
@@ -188,6 +188,25 @@
     state.step = n; render();
     var p = $('#bkProg'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  // sliding highlight under the active choice (size, payment, step bar)
+  var glideLast = {};
+  function glide() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    [['.bk-size', '.bk-sizeopt.on', 'size'], ['.bk-paychoice', '.bk-pay-opt.on', 'pay'], ['.bk-prog', '.bk-prog-i.on', 'prog']].forEach(function (g) {
+      var box = $(g[0]); if (!box) return;
+      var on = box.querySelector(g[1]); if (!on || !on.offsetWidth) return;
+      var old = box.querySelector('.glide'); if (old) old.remove();
+      var pill = el('i', 'glide'); pill.setAttribute('aria-hidden', 'true'); box.insertBefore(pill, box.firstChild);
+      var to = { l: on.offsetLeft, t: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight }, from = glideLast[g[2]] || to;
+      pill.style.transition = 'none';
+      pill.style.cssText += ';left:' + from.l + 'px;top:' + from.t + 'px;width:' + from.w + 'px;height:' + from.h + 'px';
+      box.classList.add('has-glide');
+      void pill.offsetWidth;
+      pill.style.transition = '';
+      pill.style.cssText += ';left:' + to.l + 'px;top:' + to.t + 'px;width:' + to.w + 'px;height:' + to.h + 'px';
+      glideLast[g[2]] = to;
+    });
+  }
   function renderProgress() {
     var box = $('#bkProg'); if (!box) return; box.textContent = '';
     [t('Service', 'Servicio'), t('Day and time', 'Fecha y hora'), t('Your details', 'Tus datos')].forEach(function (name, i) {
@@ -201,6 +220,7 @@
   function confirmLabel() {
     var m = mainItem(), plan = m && m.group === 'maintenance';
     var stripeOn = cat.payment && cat.payment.stripeEnabled === true && state.stripeLive === true && !plan;
+    if (state.success) return t('✓ Booked', '✓ Reservado');
     if (state.submitting) return t('Booking…', 'Reservando…');
     return stripeOn && state.pay === 'now' ? t('Book and pay ', 'Reservar y pagar ') + money(totals().total) : t('Confirm booking', 'Confirmar reserva');
   }
@@ -216,7 +236,7 @@
     if (s > 1) { var back = el('button', 'bk-btn ghost', t('Back', 'Atrás')); back.type = 'button'; back.addEventListener('click', function () { goStep(s - 1); }); row.appendChild(back); }
     var label = s === 1 ? t('Next: pick a day and time', 'Siguiente: fecha y hora') : s === 2 ? t('Next: your details', 'Siguiente: tus datos') : confirmLabel();
     var ok = s === 1 ? !!m : s === 2 ? !!(state.date && state.time) : ready();
-    var go = el('button', 'bk-btn', label); go.type = 'button'; go.disabled = !ok; go.addEventListener('click', primaryAction);
+    var go = el('button', 'bk-btn' + (state.success ? ' ok' : state.submitting ? ' busy' : ''), label); go.type = 'button'; go.disabled = !ok; go.addEventListener('click', primaryAction);
     row.appendChild(go); box.appendChild(row);
     if (s === 3 && !ok && !state.submitting) box.appendChild(el('p', 'bk-sum-hint', t('Complete your details to book', 'Completa tus datos para reservar')));
     var msg = el('p', 'bk-sum-msg'); msg.id = 'bkMsg'; msg.setAttribute('role', 'alert'); box.appendChild(msg);
@@ -232,7 +252,7 @@
     left.appendChild(el('b', null, money(tt.total)));
     bar.appendChild(left);
     var ok = state.step === 1 ? !!mainItem() : state.step === 2 ? !!(state.date && state.time) : ready();
-    var go = el('button', 'bk-bar-go', state.step === 3 ? confirmLabel() : t('Continue', 'Continuar')); go.type = 'button'; go.disabled = !ok;
+    var go = el('button', 'bk-bar-go' + (state.success ? ' ok' : state.submitting ? ' busy' : ''), state.step === 3 ? confirmLabel() : t('Continue', 'Continuar')); go.type = 'button'; go.disabled = !ok;
     go.addEventListener('click', primaryAction); bar.appendChild(go);
   }
   // vehicle: year / make / model / color -> hidden "vehicle" field, plus a size hint
@@ -292,7 +312,8 @@
     for (var d = first; d.slice(0, 7) === state.month; d = addDays(d, 1)) {
       (function (d) {
         var open = state.avail && state.avail[d] && state.avail[d].length;
-        var b = el('button', 'bk-day' + (open ? ' open' : '') + (state.date === d ? ' sel' : ''), String(parseInt(d.slice(8), 10)));
+        var b = el('button', 'bk-day' + (open ? ' open' : '') + (state.date === d ? ' sel' : '') + (state.loading ? ' sk' : ''), String(parseInt(d.slice(8), 10)));
+        if (state.landed && open) { b.classList.add('land'); b.style.animationDelay = (parseInt(d.slice(8), 10) * 14) + 'ms'; }
         b.type = 'button'; b.disabled = !open;
         if (open) b.setAttribute('aria-label', fmtDate(d, { weekday: 'long', month: 'long', day: 'numeric' }));
         b.addEventListener('click', function () { state.date = d; state.time = ''; renderCalendar(); renderSummary(); });
@@ -300,12 +321,17 @@
       })(d);
     }
     if (state.loading) grid.classList.add('loading');
+    state.landed = false;
     box.appendChild(grid);
     if (!state.loading && state.avail && !Object.keys(state.avail).length)
       box.appendChild(el('p', 'bk-empty', t('No open times this month. Try the next month.', 'No hay horarios este mes. Prueba el mes siguiente.')));
 
     var sl = $('#bkSlots'); sl.textContent = '';
-    if (state.date && state.avail && state.avail[state.date]) {
+    if (state.loading) {
+      var skw = el('div', 'bk-slots'); skw.setAttribute('aria-hidden', 'true');
+      for (var k = 0; k < 6; k++) skw.appendChild(el('div', 'bk-slot sk'));
+      sl.appendChild(skw);
+    } else if (state.date && state.avail && state.avail[state.date]) {
       sl.appendChild(el('p', 'bk-sub', fmtDate(state.date, { weekday: 'long', month: 'long', day: 'numeric' }) + ' — ' + t('start time', 'hora de inicio')));
       var wrap = el('div', 'bk-slots');
       state.avail[state.date].forEach(function (tm) {
@@ -365,7 +391,7 @@
     trust.appendChild(document.createElement('br')); trust.appendChild(document.createTextNode(t('We come to you in Miami-Dade and Broward', 'Vamos a ti en Miami-Dade y Broward')));
     if (cat.smsEnabled) { trust.appendChild(document.createElement('br')); trust.appendChild(document.createTextNode(t('Text confirmation right after you book', 'Confirmación por mensaje al reservar'))); }
     box.appendChild(trust);
-    renderProgress(); renderNav(); renderBar(); renderVehHint();
+    renderProgress(); renderNav(); renderBar(); renderVehHint(); glide();
   }
 
   function renderFab() {
@@ -460,10 +486,15 @@
     fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (res) {
-        state.submitting = false;
+        if (!(res.s === 200 && res.j.ok)) state.submitting = false;
         if (res.s === 200 && res.j.ok) {
-          if (res.j.booking && res.j.booking.checkoutUrl) { state.cart = []; save(); window.location.href = res.j.booking.checkoutUrl; return; }
-          return done(res.j.booking, body);
+          state.success = true; renderSummary();
+          setTimeout(function () {
+            state.success = false; state.submitting = false;
+            if (res.j.booking && res.j.booking.checkoutUrl) { state.cart = []; save(); window.location.href = res.j.booking.checkoutUrl; return; }
+            done(res.j.booking, body);
+          }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 150 : 650);
+          return;
         }
         renderSummary();
         if (res.s === 409) {

@@ -749,6 +749,9 @@
     function toggleMenu() {
       const menu = document.getElementById('mobileMenu');
       const burger = document.getElementById('hamburger');
+      const r = burger.getBoundingClientRect();
+      menu.style.setProperty('--ox', (r.left + r.width / 2) + 'px');
+      menu.style.setProperty('--oy', (r.top + r.height / 2) + 'px');
       menu.classList.toggle('open');
       burger.classList.toggle('open');
       document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
@@ -991,5 +994,6 @@
   <script src="booking.js" defer></script>
   <script src="extras.js" defer></script>
   <script src="plans.js" defer></script>
+  <script src="motion.js" defer></script>
 </body>
 </html>
