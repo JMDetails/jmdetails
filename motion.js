@@ -34,4 +34,15 @@
   new MutationObserver(function (list) {
     list.forEach(function (l) { l.addedNodes.forEach(function (n) { if (n.id === 'plPicker') grow(n); }); });
   }).observe(document.body, { childList: true });
+
+  // spotlight order: cards light up one at a time when their grid scrolls into view
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return; io.unobserve(en.target);
+        en.target.querySelectorAll('.pk-card').forEach(function (c, i) { setTimeout(function () { c.classList.add('lit'); }, reduce.matches ? 0 : i * 260); });
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.pk-grid').forEach(function (g) { g.querySelectorAll('.pk-card').forEach(function (c) { c.classList.add('pre'); }); io.observe(g); });
+  }
 })();

@@ -809,10 +809,10 @@
       content: ''; position: absolute;
       bottom: -3px; left: 0; right: 0;
       height: 1px; background: var(--blue);
-      transform: scaleX(0); transform-origin: left;
-      transition: transform 0.3s ease;
+      transform: scaleX(0); transform-origin: right;
+      transition: transform 0.35s cubic-bezier(.6,0,.2,1);
     }
-    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
 
     /* Smooth page scroll indicator */
     .scroll-progress {
@@ -1705,4 +1705,19 @@ body.bk-lock { overflow:hidden; }
   .mobile-nav-links li,.mobile-menu.open .mobile-nav-links li{transition:none;transform:none}
   .glide,.bk-day.sk,.bk-slot.sk,.bk-day.land,.bk-btn.busy::after,.bk-bar-go.busy::after,.bk-confirm.busy::after,.bk-btn.ok,.bk-bar-go.ok,.bk-confirm.ok,.bk-picker.grow .bk-picker-card,.bk-picker.grow .bk-picker-back{animation:none!important;transition:none!important}
   .bk-btn.busy::after,.bk-bar-go.busy::after,.bk-confirm.busy::after{width:88%}
+}
+
+/* ── spotlight: hover dims the other packages, cards light up in order on scroll ── */
+.pk-card{transition:filter .35s ease,transform .35s ease}
+@media (hover:hover){
+  .pk-grid:hover .pk-card:not(:hover){filter:brightness(.45) saturate(.6)}
+  .pk-card:hover{transform:translateY(-3px)}
+}
+.pk-card.pre:not(.lit){filter:brightness(.3) saturate(.5)}
+.pk-card.pre.lit{filter:none;transition:filter .7s ease}
+@media (prefers-reduced-motion: reduce){
+  .nav-links a::after{transition:none}
+  .pk-card{transition:none!important}
+  .pk-card.pre:not(.lit){filter:none}
+  .pk-card:hover{transform:none}
 }
